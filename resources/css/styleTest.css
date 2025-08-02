@@ -1,0 +1,113 @@
+/* Untuk semua scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #ffb5b5 #fff1ed;
+}
+
+/* Chrome, Safari, Edge */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #f87171; 
+  border-radius: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background-color: #e5e7eb;
+}
+
+.break-list {
+    margin: 0px 0px 0.8rem 0px;
+}
+
+.content-template {
+    margin-bottom: 2rem;
+    padding-bottom: 5rem;
+    border-bottom-width: 2px;
+    border-bottom-color: oklch(95.4% 0.038 75.164);
+}
+
+.content-title {
+    position: relative;
+    font-size: 2rem;
+    font-weight: 700;
+    color: rgb(255, 94, 0);
+    margin-bottom: 2rem;
+}
+
+.content-card {
+    display: flex;
+    flex-direction: column;
+    row-gap: 3rem;
+}
+
+.content-text {
+    color: rgb(68, 68, 68);
+    font-size: 17px;
+}
+
+h2 {
+    position: relative;
+    font-size: 2rem;
+    font-weight: 700;
+    color: rgb(255, 94, 0);
+    margin-bottom: 2rem;
+}
+
+.head-list {
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: rgb(255, 94, 0);
+}
+
+.item-list {
+    padding: 0.5rem 0.3rem;
+    background-size: 200% 100%;
+    background-position: right bottom;
+    transition: background-position 0.1s ease-in-out;
+    color: rgba(128, 128, 128, 0.735);
+    cursor: pointer;
+}
+
+.item-list:hover {
+    padding: 0.5rem 0rem 0.5rem 1.5rem;
+    font-weight: 600;
+    border-radius: 5px;
+    background-color: rgba(255, 94, 0, 0.175);
+    background-position: left bottom;
+    color: rgb(255, 94, 0) ;
+}
+
+.item-list-active {
+    padding: 0.5rem 0rem 0.5rem 1.5rem;
+    font-weight: 600;
+    border-left-width: 5px;
+    border-left-color: rgb(255, 94, 0) ;
+    border-radius: 5px;
+    background-color: rgba(255, 94, 0, 0.175);
+    background-position: left bottom;
+    color: rgb(255, 94, 0) ;
+}
+
+.right-list-active {
+    color: rgb(255, 94, 0) ;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.right-list {
+    margin: 0.5rem 0rem;
+    color: rgba(128, 128, 128, 0.735);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.right-list:hover {
+    color: rgb(104, 104, 104);
+    font-weight: 600;
+}
