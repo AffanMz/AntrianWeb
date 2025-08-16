@@ -1,5 +1,6 @@
 import CodeBlock from "../Components/CodeBlocks"
 import Layout from "../Layouts/Layout"
+import { useEffect, useRef, useState } from "react";
 
 const sections = [
     { id: "intro", title: "Introduction" },
@@ -47,6 +48,10 @@ const listData = [
 
 function Beranda({ title }) {
 
+    useEffect(() => {
+        initFlowbite();
+    }, []);
+
     const sampleCode = `
     function greet(name) {
         return "Hello, " + name;
@@ -62,12 +67,12 @@ function Beranda({ title }) {
         <div className="flex w-full flex-row  px-3  gap-2">
             <div className="w-[84%]">
                 <div id="date-range-picker" date-rangepicker className="flex items-center">
-                    <div className="relative">
-                        <input id="datepicker-range-start" name="start" type="date" className="bg-blue-50 border-0 border-b-2 border-[#3090FF] text-gray-900 text-xs font-bold rounded-t-lg focus:ring-0 block w-full px-2.5 py-3"/>
+                    <div className="relative w-full">
+                        <input id="datepicker-range-start" value={new Date().toISOString().split('T')[0]} name="start" type="date" className="bg-blue-50 border-0 border-b-2 border-[#3090FF] text-gray-900 text-xs font-bold rounded-t-lg focus:ring-0 block w-full px-2.5 py-3"/>
                     </div>
                     <span className="mx-2 text-[#3090FF] italic font-bold">sd</span>
-                    <div className="relative">
-                        <input id="datepicker-range-end" name="end" type="date" className="bg-blue-50 border-0 border-b-2 border-[#3090FF] text-gray-900 text-xs font-bold rounded-t-lg focus:ring-0 block w-full px-2.5 py-3"/>
+                    <div className="relative w-full">
+                        <input id="datepicker-range-end" value={new Date().toISOString().split('T')[0]} name="end"  type="date" className="bg-blue-50 border-0 border-b-2 border-[#3090FF] text-gray-900 text-xs font-bold rounded-t-lg focus:ring-0 block w-full px-2.5 py-3"/>
                     </div>
                 </div>
             </div>

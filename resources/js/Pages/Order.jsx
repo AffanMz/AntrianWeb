@@ -1,6 +1,8 @@
 import { Link } from "@inertiajs/react";
 import CodeBlock from "../Components/CodeBlocks"
 import Layout from "../Layouts/Layout"
+import { useEffect, useRef, useState } from "react";
+
 
 const sections = [
     { id: "intro", title: "Introduction" },
@@ -23,35 +25,47 @@ const listData = [
                 no_bukti : "PO0045647712",
                 nama_barang : "AMSAFE RED(12+12)/24",
                 tgl_bukti : "01-07-2025",
+                jumlah : 4,
+                harga : 30000,
                 total : 5030422000,
             },
             {
                 no_bukti : "PO0045647712",
                 nama_barang : "AMSAFE RED(12+12)/24",
+                jumlah : 4,
+                harga : 30000,
                 tgl_bukti : "01-07-2025",
                 total : 5030422000,
             },
             {
                 no_bukti : "PO0045647712",
                 nama_barang : "AMSAFE RED(12+12)/24",
+                jumlah : 4,
+                harga : 30000,
                 tgl_bukti : "01-07-2025",
                 total : 5030422000,
             },
             {
                 no_bukti : "PO0045647712",
                 nama_barang : "AMSAFE RED(12+12)/24",
+                jumlah : 4,
+                harga : 30000,
                 tgl_bukti : "01-07-2025",
                 total : 5030422000,
             },
             {
                 no_bukti : "PO0045647712",
                 nama_barang : "AMSAFE RED(12+12)/24",
+                jumlah : 4,
+                harga : 30000,
                 tgl_bukti : "01-07-2025",
                 total : 5030422000,
             },
             {
                 no_bukti : "PO0045647712",
                 nama_barang : "AMSAFE RED(12+12)/24",
+                jumlah : 4,
+                harga : 30000,
                 tgl_bukti : "01-07-2025",
                 total : 5030422000,
             },
@@ -72,12 +86,16 @@ const listData = [
             {
                 no_bukti : "PO0045647712",
                 nama_barang : "AMSAFE RED(12+12)/24",
+                jumlah : 4,
+                harga : 30000,
                 tgl_bukti : "01-07-2025",
                 total : 5030422000,
             },
             {
                 no_bukti : "PO0045647712",
                 nama_barang : "AMSAFE RED(12+12)/24",
+                jumlah : 4,
+                harga : 30000,
                 tgl_bukti : "01-07-2025",
                 total : 5030422000,
             },
@@ -98,6 +116,8 @@ const listData = [
             {
                 no_bukti : "PO0045647712",
                 nama_barang : "AMSAFE RED(12+12)/24",
+                jumlah : 4,
+                harga : 30000,
                 tgl_bukti : "01-07-2025",
                 total : 5030422000,
             },
@@ -118,18 +138,24 @@ const listData = [
             {
                 no_bukti : "PO0045647712",
                 nama_barang : "AMSAFE RED(12+12)/24",
+                jumlah : 4,
+                harga : 30000,
                 tgl_bukti : "01-07-2025",
                 total : 5030422000,
             },
             {
                 no_bukti : "PO0045647712",
                 nama_barang : "AMSAFE RED(12+12)/24",
+                jumlah : 4,
+                harga : 30000,
                 tgl_bukti : "01-07-2025",
                 total : 5030422000,
             },
             {
                 no_bukti : "PO0045647712",
                 nama_barang : "AMSAFE RED(12+12)/24",
+                jumlah : 4,
+                harga : 30000,
                 tgl_bukti : "01-07-2025",
                 total : 5030422000,
             },
@@ -137,24 +163,29 @@ const listData = [
     },
 ];
 
-function Order({ nama }) {
+function Order({ nama })
+{
+
+    useEffect(() => {
+        initFlowbite();
+    }, []);
 
     return (
     <>        
         <div className="flex w-full flex-col px-3 gap-2 mt-1">
-            <button data-modal-target="static-modal" data-modal-toggle="static-modal" class="block text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800" type="button">
+            <button data-modal-target="static-modal" data-modal-toggle="static-modal" className="block text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800" type="button">
                 Buat Order
             </button>
-            <form class="flex items-center w-full">   
-                <label for="voice-search" class="sr-only">Search</label>
-                <div class="relative w-full">
-                    <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
-                        <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+            <form className="flex items-center w-full">   
+                <label for="voice-search" className="sr-only">Search</label>
+                <div className="relative w-full">
+                    <div className="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                        <svg className="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
                             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
                         </svg>
                     </div>
-                    <input type="text" id="voice-search" class="bg-[#3090FF20] text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 pe-[3rem] p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Cari Sisa Order" required />
-                    <button type="button" class="absolute inset-y-0 end-0 flex items-center pe-3">
+                    <input type="text" id="voice-search" className="bg-[#3090FF20] text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 pe-[3rem] p-2.5  " placeholder="Cari Sisa Order" required />
+                    <button type="button" className="absolute inset-y-0 end-0 flex items-center pe-3">
                         <div className="p-0.5 bg-gray-400 hover:bg-gray-300 rounded-full text-white">
                             <svg xmlns="http://www.w3.org/2000/svg" height="15px" viewBox="0 -960 960 960" width="15px" fill="currentColor">
                                 <path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/>
@@ -202,13 +233,6 @@ function Order({ nama }) {
             }
 
         </div>
-
-
-
-
-
-
-
 
 
 
@@ -333,56 +357,162 @@ function Order({ nama }) {
             <a href="#" className="flex items-center p-3 text-sm font-medium text-red-600 border-t border-gray-200 rounded-b-lg bg-gray-50 dark:border-gray-600 hover:bg-gray-100 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-red-500 hover:underline"></a>
         </div>
 
-        <div id="static-modal" data-modal-backdrop="static" tabindex="-1" aria-hidden="true" class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-[80] justify-center items-center w-full md:inset-0 h-full bg-[#59595995]">
-            <div class="relative p-4 w-full h-full max-h-screen">
-                <div class="relative h-full bg-white rounded-lg flex flex-col shadow-sm dark:bg-gray-700">
-                    <div class="flex items-center justify-between p-4 md:p-5 border-b rounded-t dark:border-gray-600 border-gray-200">
-                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white">
-                            Static modal
+        <div id="static-modal" data-modal-backdrop="static" tabindex="-1" aria-hidden="true" className="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-[80] justify-center items-center w-full md:inset-0 h-full bg-[#59595995]">
+            <div className="relative p-4 w-full h-full max-h-screen">
+                <div className="relative h-full bg-white rounded-lg flex flex-col shadow-sm dark:bg-gray-700">
+                    <div className="flex items-center justify-center p-4 md:p-5 border-b rounded-t dark:border-gray-600 border-gray-200">
+                        <h3 className="text-xl font-bold text-blue-500">
+                            Buat Order
                         </h3>
-                        <button type="button" class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white" data-modal-hide="static-modal">
-                            <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
-                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
-                            </svg>
-                            <span class="sr-only">Close modal</span>
-                        </button>
                     </div>
-                    <div class="p-4 md:p-5 space-y-4 h-full overflow-y-auto">
-                        <p class="text-base leading-relaxed text-gray-500 dark:text-gray-400">
-                            With less than a month to go before the European Union enacts new consumer privacy laws for its citizens, companies around the world are updating their terms of service agreements to comply.
-                        </p>
-                        <p class="text-base leading-relaxed text-gray-500 dark:text-gray-400">
-                            The European Union’s General Data Protection Regulation (G.D.P.R.) goes into effect on May 25 and is meant to ensure a common set of data rights in the European Union. It requires organizations to notify users as soon as possible of high-risk data breaches that could personally affect them.
-                        </p>
-                        <p class="text-base leading-relaxed text-gray-500 dark:text-gray-400">
-                            With less than a month to go before the European Union enacts new consumer privacy laws for its citizens, companies around the world are updating their terms of service agreements to comply.
-                        </p>
-                        <p class="text-base leading-relaxed text-gray-500 dark:text-gray-400">
-                            The European Union’s General Data Protection Regulation (G.D.P.R.) goes into effect on May 25 and is meant to ensure a common set of data rights in the European Union. It requires organizations to notify users as soon as possible of high-risk data breaches that could personally affect them.
-                        </p>
-                        <p class="text-base leading-relaxed text-gray-500 dark:text-gray-400">
-                            With less than a month to go before the European Union enacts new consumer privacy laws for its citizens, companies around the world are updating their terms of service agreements to comply.
-                        </p>
-                        <p class="text-base leading-relaxed text-gray-500 dark:text-gray-400">
-                            The European Union’s General Data Protection Regulation (G.D.P.R.) goes into effect on May 25 and is meant to ensure a common set of data rights in the European Union. It requires organizations to notify users as soon as possible of high-risk data breaches that could personally affect them.
-                        </p>
-                        <p class="text-base leading-relaxed text-gray-500 dark:text-gray-400">
-                            With less than a month to go before the European Union enacts new consumer privacy laws for its citizens, companies around the world are updating their terms of service agreements to comply.
-                        </p>
-                        <p class="text-base leading-relaxed text-gray-500 dark:text-gray-400">
-                            The European Union’s General Data Protection Regulation (G.D.P.R.) goes into effect on May 25 and is meant to ensure a common set of data rights in the European Union. It requires organizations to notify users as soon as possible of high-risk data breaches that could personally affect them.
-                        </p>
+                    <div className="space-y-1 h-full overflow-y-auto">
+                        <div className="px-4 py-2">
+                            <div>
+                                <h4 className="text-base italic font-semibold leading-relaxed text-blue-500">
+                                    Nama - Kode Pelanggan
+                                </h4>
+                                <div className="flex flex-row justify-between items-center -mt-2">
+                                    <div className="w-[85%]">
+                                        <h4 className="text-base font-semibold truncate leading-relaxed text-gray-800">
+                                            Affan Maulana Z - 20045
+                                        </h4>
+                                    </div>
+                                    <button className="text-blue-500 -mt-3">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" className="w-7 h-7" fill="currentColor">
+                                            <path d="M480-240Zm-320 80v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q37 0 73 4.5t72 14.5l-67 68q-20-3-39-5t-39-2q-56 0-111 13.5T260-306q-9 5-14.5 14t-5.5 20v32h240v80H160Zm400 40v-123l221-220q9-9 20-13t22-4q12 0 23 4.5t20 13.5l37 37q8 9 12.5 20t4.5 22q0 11-4 22.5T903-340L683-120H560Zm300-263-37-37 37 37ZM620-180h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19ZM480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47Zm0-80q33 0 56.5-23.5T560-640q0-33-23.5-56.5T480-720q-33 0-56.5 23.5T400-640q0 33 23.5 56.5T480-560Zm0-80Z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div className="flex flex-row">
+                                <div className="w-1/2">
+                                    <h4 className="text-base italic font-semibold leading-relaxed text-blue-500">
+                                        Tanggal / Waktu
+                                    </h4>
+                                    <h4 className="text-base font-semibold truncate -mt-2 leading-relaxed text-gray-800">
+                                        {new Date().toISOString().split('T')[0]}
+                                    </h4>
+                                </div>
+                                <div className="w-1/2">
+                                    <h4 className="text-base italic font-semibold leading-relaxed text-blue-500">
+                                        Salesman
+                                    </h4>
+                                    <h4 className="text-base font-semibold truncate -mt-2 leading-relaxed text-gray-800">
+                                        Ahmad Barizi
+                                    </h4>
+                                </div>
+                            </div>
+                            <div className="flex flex-row">
+                                <div className="w-full">
+                                    <h4 className="text-base italic font-semibold leading-relaxed text-blue-500">
+                                        Divisi
+                                    </h4>
+                                    <h4 className="text-base font-semibold truncate -mt-2 leading-relaxed text-gray-800">
+                                        KOS - KOSMETIK
+                                    </h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="w-full bg-blue-200 p-4">
+                            <div className="flex flex-col gap-2">
+                                <div className="flex flex-row">
+                                    <div className="w-3/12">
+                                        <h4 className=" text-base font-semibold truncate -mt-2 leading-relaxed text-gray-800">
+                                            DPP
+                                        </h4>
+                                    </div>
+                                    <div className="w-3/12 flex justify-end">
+                                        <h4 className=" text-base font-semibold truncate -mt-2 leading-relaxed text-gray-800">
+                                            Rp.
+                                        </h4>
+                                    </div>
+                                    <div className="w-6/12 flex justify-end">
+                                        <h4 className=" text-base font-semibold truncate -mt-2 leading-relaxed text-gray-800">
+                                            32.000.000,34
+                                        </h4>
+                                    </div>
+                                </div>
+                                <div className="flex flex-row">
+                                    <div className="w-3/12">
+                                        <h4 className=" text-base font-semibold truncate -mt-2 leading-relaxed text-gray-800">
+                                            DPP
+                                        </h4>
+                                    </div>
+                                    <div className="w-3/12 flex justify-end">
+                                        <h4 className=" text-base font-semibold truncate -mt-2 leading-relaxed text-gray-800">
+                                            Rp.
+                                        </h4>
+                                    </div>
+                                    <div className="w-6/12 flex justify-end">
+                                        <h4 className=" text-base font-semibold truncate -mt-2 leading-relaxed text-gray-800">
+                                            32.000.000,34
+                                        </h4>
+                                    </div>
+                                </div>
+                                <div className="h-[2px] bg-gray-800"></div>
+                                
+                                <div className="flex flex-row">
+                                    <div className="w-3/12">
+                                        <h4 className=" text-base font-semibold truncate -mt-2 leading-relaxed text-blue-600">
+                                            Total
+                                        </h4>
+                                    </div>
+                                    <div className="w-3/12 flex justify-end">
+                                        <h4 className=" text-base font-semibold truncate -mt-2 leading-relaxed text-blue-600">
+                                            Rp.
+                                        </h4>
+                                    </div>
+                                    <div className="w-6/12 flex justify-end">
+                                        <h4 className=" text-base font-semibold truncate -mt-2 leading-relaxed text-blue-600">
+                                            32.000.000,34
+                                        </h4>
+                                    </div>
+                                </div>
+                            
+                            </div>
+                        </div>
+
+                        <div className="w-full px-4 pt-2">
+                            <button className="block text-white font-semibold bg-blue-700 w-full hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 rounded-lg text-sm px-5 py-2.5 text-center " type="button">
+                                Tambah Item
+                            </button>
+                        </div>
+
+                         <div className="w-full py-2">
+                            {
+                                listData[0].details.map((detail) => (
+                                    <div className="flex flex-row px-5 bg-white py-2 border-b-2 border-gray-300 items-center  hover:bg-gray-100 justify-center" >
+                                        <div className="w-[80%] flex flex-col items-start gap-0.5">
+                                            <h3 className="font-bold italic text-xs text-gray-600">{detail.nama_barang}</h3>
+                                            <div className="flex flex-row w-full gap-2">
+                                                <h3 className="font-bold text-xs w-1/3 text-gray-600">{detail.jumlah}  x  {detail.harga}</h3>
+                                                <h3 className="font-bold text-xs w-2/3 text-[#3090FF]"> = Rp. {detail.total}</h3>
+                                            </div>
+                                        </div>
+                                        <div className="w-[20%] flex flex-row items-center justify-end gap-1">
+                                            <button className=" bg-yellow-500 rounded-full text-white hover:bg-yellow-600 ">
+                                                E
+                                            </button>
+                                            <button className=" bg-red-500 rounded-full text-white hover:bg-red-600 ">
+                                                D
+                                            </button>
+                                        </div>
+                                    </div>
+                                ))
+                            }
+                        </div>
                     </div>
-                    <div class="flex items-center p-4 md:p-5 border-t border-gray-200 rounded-b dark:border-gray-600">
-                        <button data-modal-hide="static-modal" type="button" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">I accept</button>
-                        <button data-modal-hide="static-modal" type="button" class="py-2.5 px-5 ms-3 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-100 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">Decline</button>
+                    <div className="flex items-center h-[3rem] border-t border-gray-200 rounded-b dark:border-gray-600">
+                        <button data-modal-hide="static-modal" type="button" className="w-1/2 h-full text-sm font-medium text-white focus:outline-none bg-red-600 rounded-bl-lg hover:bg-red-700 hover:text-white focus:z-10 focus:ring-4 focus:ring-gray-100">Batal</button>
+                        <button data-modal-hide="static-modal" type="button" className="text-white w-1/2 h-full bg-green-500 hover:bg-green-600 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-br-lg text-sm text-center">Simpan</button>
                     </div>
                 </div>
             </div>
         </div>
 
-
-    </>
+    </> 
+    
     )
 }
 

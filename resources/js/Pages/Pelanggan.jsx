@@ -1,6 +1,8 @@
 import { Link } from "@inertiajs/react";
 import CodeBlock from "../Components/CodeBlocks"
 import Layout from "../Layouts/Layout"
+import { useEffect, useRef, useState } from "react";
+
 
 const sections = [
     { id: "intro", title: "Introduction" },
@@ -96,6 +98,11 @@ const listData = [
 
 function Pelanggan({ nama }) {
 
+    useEffect(() => {
+        initFlowbite();
+    }, []);
+
+
     const sampleCode = `
     function greet(name) {
         return "Hello, " + name;
@@ -113,7 +120,7 @@ function Pelanggan({ nama }) {
                             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
                         </svg>
                     </div>
-                    <input type="text" id="voice-search" class="bg-[#3090FF20] text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 pe-[3rem] p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Cari Pengguna" required />
+                    <input type="text" id="voice-search" class="bg-[#3090FF20] text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 pe-[3rem] p-2.5  " placeholder="Cari Pengguna" required />
                     <button type="button" class="absolute inset-y-0 end-0 flex items-center pe-3">
                         <div className="p-0.5 bg-gray-400 hover:bg-gray-300 rounded-full text-white">
                             <svg xmlns="http://www.w3.org/2000/svg" height="15px" viewBox="0 -960 960 960" width="15px" fill="currentColor">
