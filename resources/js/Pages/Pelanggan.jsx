@@ -4,110 +4,63 @@ import Layout from "../Layouts/Layout"
 import { useEffect, useRef, useState } from "react";
 
 
-const sections = [
-    { id: "intro", title: "Introduction" },
-    { id: "instal", title: "Installation" },
-];
-
-const listData = [
-    { 
-        no_id : 1,
-        no_bukti : "000744/PJ/07/25",
-        tgl_bukti : "21-07-2025",
-        nama_cust : "Alfa Cosmetic - Bulak Banteng",
-        lokasi : "Pasar Grosir Surabaya Lt.1 H/1 No.10-13 Surabaya Kota, Surabaya Kota",
-        dpp : 5030422000,
-        ppn : 5030422000,
-        total : 5030422000,
-        top : 2,
-        details : []
-    },
-    {
-        no_id : 2,
-        no_bukti : "000745/PJ/07/25",
-        tgl_bukti : "21-07-2025",
-        nama_cust : "Alfa Cosmetic - Bulak Banteng",
-        lokasi : "Pasar Grosir Surabaya Lt.1 H/1 No.10-13 Surabaya Kota, Surabaya Kota",
-        dpp : 5030422000,
-        ppn : 5030422000,
-        total : 5030422000,
-        top : 2,
-        details : 
-        [
-            {
-                no_bukti : "PO0045647712",
-                tgl_bukti : "01-07-2025",
-                total : 5030422000,
-            },
-            {
-                no_bukti : "PO0045647712",
-                tgl_bukti : "01-07-2025",
-                total : 5030422000,
-            },
-        ]
-    },
-    { 
-        no_id : 3,
-        no_bukti : "000746/PJ/07/25",
-        tgl_bukti : "21-07-2025",
-        nama_cust : "Alfa Cosmetic - Bulak Banteng",
-        lokasi : "Pasar Grosir Surabaya Lt.1 H/1 No.10-13 Surabaya Kota, Surabaya Kota",
-        dpp : 5030422000,
-        ppn : 5030422000,
-        total : 5030422000,
-        top : 2,
-        details : 
-        [
-            {
-                no_bukti : "PO0045647712",
-                tgl_bukti : "01-07-2025",
-                total : 5030422000,
-            },
-        ]
-    },
-    {
-        no_id : 4,
-        no_bukti : "000747/PJ/07/25",
-        tgl_bukti : "21-07-2025",
-        nama_cust : "Alfa Cosmetic - Bulak Banteng",
-        lokasi : "Pasar Grosir Surabaya Lt.1 H/1 No.10-13 Surabaya Kota, Surabaya Kota",
-        dpp : 5030422000,
-        ppn : 5030422000,
-        total : 5030422000,
-        top : 2,
-        details : 
-        [
-            {
-                no_bukti : "PO0045647712",
-                tgl_bukti : "01-07-2025",
-                total : 5030422000,
-            },
-            {
-                no_bukti : "PO0045647712",
-                tgl_bukti : "01-07-2025",
-                total : 5030422000,
-            },
-            {
-                no_bukti : "PO0045647712",
-                tgl_bukti : "01-07-2025",
-                total : 5030422000,
-            },
-        ]
-    },
-];
-
 function Pelanggan({ nama }) {
 
+    const fetchData = async (value) => {
+        try {
+            const res = await axios.get("/customers", {
+                params: { search: value }
+            });
+            
+            setCustomer(res.data);
+        } 
+        catch (err) {
+            console.error("Gagal load data:", err);
+        }
+    };
+
+    const handleChange = (e) => {
+        const value = e.target.value;
+        setSearch(value);
+
+        if (typingTimeout) {
+            clearTimeout(typingTimeout);
+        }
+
+        setTypingTimeout(
+            setTimeout(() => {
+                fetchData(value);
+            }, 500)
+        );
+    };
+
+    const selectOrder = (kodePelanggan,orderNo) => {
+        const selectedCus = listData.find((item) => item.ID_CUST === kodePelanggan);
+        // const selected = selectedCus.orders?.find((item) => item.no_order === orderNo);
+        setOrderPelangganSelect(selectedCus);
+        setOrderSelect(selected);
+    };
+
+    
+    const [search, setSearch] = useState("");
+    const [listData, setCustomer] = useState([]);
+    const [OrderSelectPelanggan, setOrderPelangganSelect] = useState(null);
+    const [OrderSelect, setOrderSelect] = useState(null);
+    const [typingTimeout, setTypingTimeout] = useState(null);
+
     useEffect(() => {
-        initFlowbite();
+        fetchData("");
     }, []);
 
+   // useEffect(() => {
+   //     if (listData.length > 0) {
+   //         initFlowbite();
+   //     }
+   // }, [listData]);
+    
 
-    const sampleCode = `
-    function greet(name) {
-        return "Hello, " + name;
-    }
-    console.log(greet("World"));`
+
+
 
     return (
     <>        
@@ -120,7 +73,7 @@ function Pelanggan({ nama }) {
                             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
                         </svg>
                     </div>
-                    <input type="text" id="voice-search" class="bg-[#3090FF20] text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 pe-[3rem] p-2.5  " placeholder="Cari Pengguna" required />
+                    <input type="text" id="voice-search" class="bg-[#3090FF20] text-gray-500 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 pe-[3rem] p-2.5 focus:outline-0" value={search} onChange={handleChange} placeholder="Cari Pengguna..." required />
                     <button type="button" class="absolute inset-y-0 end-0 flex items-center pe-3">
                         <div className="p-0.5 bg-gray-400 hover:bg-gray-300 rounded-full text-white">
                             <svg xmlns="http://www.w3.org/2000/svg" height="15px" viewBox="0 -960 960 960" width="15px" fill="currentColor">
@@ -139,11 +92,15 @@ function Pelanggan({ nama }) {
         {
             listData.map((data) => (
                 <>
-                    <h2 id={`#accordion-arrow-icon-heading-${data.no_id}`}>
-                        <button type="button" className="flex items-end justify-between text-start w-full font-medium rtl:text-right text-gray-500 border border-gray-200 hover:bg-gray-100" data-accordion-target={`#accordion-arrow-icon-body-${data.no_id}`} aria-expanded="false" aria-controls={`accordion-arrow-icon-body-${data.no_id}`}>
+                    <h2 id={`#accordion-arrow-icon-heading-${data.ID_CUST}`}>
+                        <button type="button" className="flex items-end justify-between text-start w-full font-medium rtl:text-right text-gray-500 border border-gray-200 hover:bg-gray-100"
+                        data-accordion-target={`#accordion-arrow-icon-body-${data.ID_CUST}`} 
+                        aria-expanded="false" 
+                        aria-controls={`accordion-arrow-icon-body-${data.ID_CUST}`}
+                        >
                             <div className="flex w-full flex-col gap-2 px-3 py-3">
                                 <div className="w-full">
-                                    <h3 className="font-bold text-base text-gray-900 -mt-1.5">{data.nama_cust}</h3>
+                                    <h3 className="font-bold text-base text-gray-900 -mt-1.5">{data.NM_CUST}</h3>
                                 </div>
 
                                 <div className="flex flex-row bg-[#1AC94E] p-2 rounded-sm" >
@@ -151,31 +108,31 @@ function Pelanggan({ nama }) {
                                         <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M480-80q-106 0-173-33.5T240-200q0-24 14.5-44.5T295-280l63 59q-9 4-19.5 9T322-200q13 16 60 28t98 12q51 0 98.5-12t60.5-28q-7-8-18-13t-21-9l62-60q28 16 43 36.5t15 45.5q0 53-67 86.5T480-80Zm1-220q99-73 149-146.5T680-594q0-102-65-154t-135-52q-70 0-135 52t-65 154q0 67 49 139.5T481-300Zm-1 100Q339-304 269.5-402T200-594q0-71 25.5-124.5T291-808q40-36 90-54t99-18q49 0 99 18t90 54q40 36 65.5 89.5T760-594q0 94-69.5 192T480-200Zm0-320q33 0 56.5-23.5T560-600q0-33-23.5-56.5T480-680q-33 0-56.5 23.5T400-600q0 33 23.5 56.5T480-520Zm0-80Z"/></svg>
                                     </div>
                                     <div className="w-[90%] flex items-center ps-2">
-                                        <h3 className="font-bold text-xs text-white">{data.lokasi}</h3>
+                                        <h3 className="font-bold text-xs text-white">{data.ALAMAT1}</h3>
                                     </div>
                                 </div>
                                 <div className="flex flex-row gap-2">
                                     <div className="w-[20%] bg-gray-200 p-1.5 rounded-sm">
                                         <h3 className="italic font-bold text-xs text-gray-900">Top :</h3>
-                                        <h2 className="font-bold text-xs text-gray-900">{data.top} Hari</h2>
+                                        <h2 className="font-bold text-xs text-gray-900">{10} Hari</h2>
                                     </div>
                                     <div className="w-[35%] bg-[#3090FF20] p-1.5 rounded-sm">
-                                        <h3 className="italic font-bold text-xs text-[#3090FF]">Sisa Plafont :</h3>
-                                        <h2 className="font-extrabold text-xs text-[#3090FF]">{data.dpp}</h2>
+                                        <h3 className="italic font-bold text-xs text-[#3090FF]">Sisa Plafon :</h3>
+                                        <h2 className="font-extrabold text-xs text-[#3090FF]">{(15000).toLocaleString()}</h2>
                                     </div>
                                     <div className="w-[35%] bg-[#FF303320] p-1.5 rounded-sm">
                                         <h3 className="italic font-bold text-xs text-[#FF3033]">Piutang :</h3>
-                                        <h2 className="font-extrabold text-xs text-[#FF3033]">{data.dpp}</h2>
+                                        <h2 className="font-extrabold text-xs text-[#FF3033]">{(10000).toLocaleString()}</h2>
                                     </div>
                                     <div className="w-[10%] flex justify-center items-center">
                                         {
-                                            data.details.length >= 1 ?
-                                                <div className="p-1.5 pt-2 bg-gray-500 rounded-full text-white">
-                                                    <svg data-accordion-icon className="w-3 h-3 rotate-180 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
-                                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5"/>
-                                                    </svg>
-                                                </div>
-                                                :
+                                           // data.orders.length >= 1 ?
+                                           //     <div className="p-1.5 pt-2 bg-transparent rounded-full text-gray-600">
+                                           //         <svg data-accordion-icon className="w-3 h-3 rotate-180 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+                                           //             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5"/>
+                                           //        </svg>
+                                           //     </div>
+                                           //     :
                                                 null
                                         }
                                     </div>
@@ -185,163 +142,180 @@ function Pelanggan({ nama }) {
                     </h2>
 
                     {
-                        data.details.length >= 1 ? 
-                            <div id={`accordion-arrow-icon-body-${data.no_id}`} className="hidden" aria-labelledby={`accordion-arrow-icon-heading-${data.no_id}`}>
-                                <div className="p-2 border flex flex-col gap-2 border-t-0 border-gray-200 dark:border-gray-700">
-                                    {
-                                        data.details.map((detail) => (
-                                            <div className="w-full flex flex-row p-2 px-4 bg-gray-100 hover:bg-gray-200 rounded-lg">
-                                                <div className="w-1/2 flex flex-col">
-                                                    <h3 className="font-extrabold text-gray-800 text-sm">{detail.no_bukti}</h3>
-                                                    <h3 className="italic text-xs">{detail.tgl_bukti}</h3>
-                                                </div>
-                                                <div className="w-1/2 flex flex-col items-end justify-center ">
-                                                    <h3 className="font-bold text-[#FF3033] text-sm" >Rp. {detail.total}</h3>
-                                                </div>
-                                            </div>
-                                        ))
-                                    }
-                                </div>
-                            </div>
-                        :
+                        // data.orders.length >= 1 ? 
+                        //     <div id={`accordion-arrow-icon-body-${data.ID_CUST}`} className="hidden" aria-labelledby={`accordion-arrow-icon-heading-${data.ID_CUST}`}>
+                        //         <div className="p-2 border flex flex-col gap-2 border-t-0 border-gray-200 dark:border-gray-700">
+                        //             {
+                        //                 data.orders.map((detail) => (
+                        //                     <button data-modal-target="static-modal" onClick={() => selectOrder(data.ID_CUST,detail.no_order)} data-modal-toggle="static-modal" className="w-full flex flex-row p-2 px-4 bg-gray-100 hover:bg-gray-200 rounded-lg">
+                        //                         <div className="w-1/2 flex flex-col items-start">
+                        //                             <h3 className="font-extrabold text-gray-800 text-sm">{detail.no_order}</h3>
+                        //                             <h3 className="italic text-xs">{detail.tgl_order}</h3>
+                        //                         </div>
+                        //                         <div className="w-1/2 flex flex-col items-end justify-center ">
+                        //                             <h3 className="font-bold text-[#FF3033] text-sm" >Rp. {detail.total_netto.toLocaleString()}</h3>
+                        //                         </div>
+                        //                     </button>
+                        //                 ))
+                        //             }
+                        //         </div>
+                        //     </div>
+                        // :
                         null
                     }
 
                 </>
-                ))
-            }
+            ))
+        }
 
         </div>
 
 
-
-
-
-
-
-
-
-
-
-
-        
-        <div id="dropdownSearch" className="z-10 hidden bg-white rounded-lg shadow-sm w-60 dark:bg-gray-700">
-            <div className="p-3">
-            <label for="input-group-search" className="sr-only">Search</label>
-            <div className="relative">
-                <div className="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none">
-                <svg className="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
-                </svg>
-                </div>
-                <input type="text" id="input-group-search" className="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Search user"/>
-            </div>
-            </div>
-            <ul className="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownSearchButton">
-            <li>
-                <div className="flex items-center ps-2 rounded-sm hover:bg-gray-100 dark:hover:bg-gray-600">
-                <input id="checkbox-item-11" type="checkbox" value="" className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"/>
-                <label for="checkbox-item-11" className="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded-sm dark:text-gray-300">Bonnie Green</label>
-                </div>
-            </li>
-            <li>
-                <div className="flex items-center ps-2 rounded-sm hover:bg-gray-100 dark:hover:bg-gray-600">
-                    <input checked id="checkbox-item-12" type="checkbox" value="" className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"/>
-                    <label for="checkbox-item-12" className="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded-sm dark:text-gray-300">Jese Leos</label>
-                </div>
-            </li>
-            <li>
-                <div className="flex items-center ps-2 rounded-sm hover:bg-gray-100 dark:hover:bg-gray-600">
-                <input id="checkbox-item-13" type="checkbox" value="" className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"/>
-                <label for="checkbox-item-13" className="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded-sm dark:text-gray-300">Michael Gough</label>
-                </div>
-            </li>
-            <li>
-                <div className="flex items-center ps-2 rounded-sm hover:bg-gray-100 dark:hover:bg-gray-600">
-                <input id="checkbox-item-14" type="checkbox" value="" className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"/>
-                <label for="checkbox-item-14" className="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded-sm dark:text-gray-300">Robert Wall</label>
-                </div>
-            </li>
-            <li>
-                <div className="flex items-center ps-2 rounded-sm hover:bg-gray-100 dark:hover:bg-gray-600">
-                <input id="checkbox-item-15" type="checkbox" value="" className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"/>
-                <label for="checkbox-item-15" className="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded-sm dark:text-gray-300">Joseph Mcfall</label>
-                </div>
-            </li>
-            <li>
-                <div className="flex items-center ps-2 rounded-sm hover:bg-gray-100 dark:hover:bg-gray-600">
-                <input id="checkbox-item-16" type="checkbox" value="" className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"/>
-                <label for="checkbox-item-16" className="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded-sm dark:text-gray-300">Leslie Livingston</label>
-                </div>
-            </li>
-            <li>
-                <div className="flex items-center ps-2 rounded-sm hover:bg-gray-100 dark:hover:bg-gray-600">
-                <input id="checkbox-item-17" type="checkbox" value="" className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"/>
-                <label for="checkbox-item-17" className="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded-sm dark:text-gray-300">Roberta Casas</label>
-                </div>
-            </li>
-            </ul>
-            <a href="#" className="flex items-center p-3 text-sm font-medium text-red-600 border-t border-gray-200 rounded-b-lg bg-gray-50 dark:border-gray-600 hover:bg-gray-100 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-red-500 hover:underline"></a>
+        <div id="static-modal" data-modal-backdrop="static" tabindex="-1" aria-hidden="true" className="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-[80] justify-center items-center w-full md:inset-0 h-full bg-[#59595995]">
+                    <div className="relative p-4 w-full h-full max-h-screen">
+                        <div className="relative h-full bg-white rounded-lg flex flex-col shadow-sm">
+                            {
+                                OrderSelect != null ? 
+                                <>
+                                    <div className="flex items-start justify-center p-4 md:p-5 border-b rounded-t border-gray-200">
+                                        <h3 className="text-xl font-bold text-blue-500">
+                                            No. Order - {OrderSelect.no_order}
+                                        </h3>
+                                    </div>
+                                    <div className="space-y-1 h-full overflow-y-auto">
+                                        <div className="px-4 py-2">
+                                            <div>
+                                                <h4 className="text-base italic font-semibold leading-relaxed text-blue-500">
+                                                    Nama - Kode Pelanggan
+                                                </h4>
+                                                <div className="flex flex-row justify-between items-center -mt-2">
+                                                    <div className="w-[100%]">
+                                                        <h4 className="text-base font-semibold truncate leading-relaxed text-gray-800">
+                                                            {OrderSelectPelanggan.NM_CUST + " - " + OrderSelectPelanggan.ID_CUST}
+                                                        </h4>
+                                                    </div>
+                                                    {/* <button className="text-blue-500 p-2 hover:bg-gray-200 rounded-full -mt-3">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" className="w-7 h-7" fill="currentColor">
+                                                            <path d="M480-240Zm-320 80v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q37 0 73 4.5t72 14.5l-67 68q-20-3-39-5t-39-2q-56 0-111 13.5T260-306q-9 5-14.5 14t-5.5 20v32h240v80H160Zm400 40v-123l221-220q9-9 20-13t22-4q12 0 23 4.5t20 13.5l37 37q8 9 12.5 20t4.5 22q0 11-4 22.5T903-340L683-120H560Zm300-263-37-37 37 37ZM620-180h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19ZM480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47Zm0-80q33 0 56.5-23.5T560-640q0-33-23.5-56.5T480-720q-33 0-56.5 23.5T400-640q0 33 23.5 56.5T480-560Zm0-80Z"/>
+                                                        </svg>
+                                                    </button> */}
+                                                </div>
+                                            </div>
+                                            <div className="flex flex-row">
+                                                <div className="w-1/2">
+                                                    <h4 className="text-base italic font-semibold leading-relaxed text-blue-500">
+                                                        Tanggal / Waktu
+                                                    </h4>
+                                                    <h4 className="text-base font-semibold truncate -mt-2 leading-relaxed text-gray-800">
+                                                        { OrderSelect.tgl_order.split('T')[0]}
+                                                    </h4>
+                                                </div>
+                                                <div className="w-1/2">
+                                                    <h4 className="text-base italic font-semibold leading-relaxed text-blue-500">
+                                                        Salesman
+                                                    </h4>
+                                                    <h4 className="text-base font-semibold truncate -mt-2 leading-relaxed text-gray-800">
+                                                        { OrderSelect.sales.nama_sales }
+                                                    </h4>
+                                                </div>
+                                            </div>
+                                            <div className="flex flex-row">
+                                                <div className="w-full">
+                                                    <h4 className="text-base italic font-semibold leading-relaxed text-blue-500">
+                                                        Divisi
+                                                    </h4>
+                                                    <h4 className="text-base font-semibold truncate -mt-2 leading-relaxed text-gray-800">
+                                                        {OrderSelect.kode_kategori + " - KOSMETIK"}
+                                                    </h4>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="flex flex-col">
+                                            <div className="w-full bg-blue-200 p-4">
+                                                <div className="flex flex-col gap-2">
+                                                    <div className="flex flex-row">
+                                                        <div className="w-3/12">
+                                                            <h4 className=" text-base font-semibold truncate -mt-2 leading-relaxed text-gray-800">
+                                                                DPP
+                                                            </h4>
+                                                        </div>
+                                                        <div className="w-3/12 flex justify-end">
+                                                            <h4 className=" text-base font-semibold truncate -mt-2 leading-relaxed text-gray-800">
+                                                                Rp.
+                                                            </h4>
+                                                        </div>
+                                                        <div className="w-6/12 flex justify-end">
+                                                            <h4 className=" text-base font-semibold truncate -mt-2 leading-relaxed text-gray-800">
+                                                                {OrderSelect.total_dpp.toLocaleString()}
+                                                            </h4>
+                                                        </div>
+                                                    </div>
+                                                    <div className="flex flex-row">
+                                                        <div className="w-3/12">
+                                                            <h4 className=" text-base font-semibold truncate -mt-2 leading-relaxed text-gray-800">
+                                                                PNN
+                                                            </h4>
+                                                        </div>
+                                                        <div className="w-3/12 flex justify-end">
+                                                            <h4 className=" text-base font-semibold truncate -mt-2 leading-relaxed text-gray-800">
+                                                                Rp.
+                                                            </h4>
+                                                        </div>
+                                                        <div className="w-6/12 flex justify-end">
+                                                            <h4 className=" text-base font-semibold truncate -mt-2 leading-relaxed text-gray-800">
+                                                                {OrderSelect.total_ppn.toLocaleString()}
+                                                            </h4>
+                                                        </div>
+                                                    </div>
+                                                    <div className="h-[2px] bg-gray-800"></div>
+                                                    
+                                                    <div className="flex flex-row">
+                                                        <div className="w-3/12">
+                                                            <h4 className=" text-base font-semibold truncate -mt-2 leading-relaxed text-blue-600">
+                                                                Total
+                                                            </h4>
+                                                        </div>
+                                                        <div className="w-3/12 flex justify-end">
+                                                            <h4 className=" text-base font-semibold truncate -mt-2 leading-relaxed text-blue-600">
+                                                                Rp.
+                                                            </h4>
+                                                        </div>
+                                                        <div className="w-6/12 flex justify-end">
+                                                            <h4 className=" text-base font-semibold truncate -mt-2 leading-relaxed text-blue-600">
+                                                                {OrderSelect.total_netto.toLocaleString()}
+                                                            </h4>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div className="w-full">
+                                                {
+                                                    OrderSelect.details.map((detail) => (
+                                                        <div className="flex flex-row px-5 bg-white py-2 border-b-2 border-gray-300 items-center  hover:bg-gray-100 justify-center" >
+                                                            <div className="w-[100%] flex flex-col items-start gap-0.5">
+                                                                <h3 className="font-bold italic text-xs text-gray-600">{detail.barang.nama_barang}</h3>
+                                                                <div className="flex flex-row w-full gap-2">
+                                                                    <h3 className="font-bold text-xs w-1/3 text-gray-600">{detail.jumlah}  x  {detail.harga.toLocaleString()}</h3>
+                                                                    <h3 className="font-bold text-xs w-2/3 text-[#3090FF]"> = Rp. {detail.total.toLocaleString()}</h3>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    ))
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </>
+                                :
+                                null
+                            }
+                            <div className="flex items-center h-[3rem] border-gray-200 rounded-b dark:border-gray-600">
+                                <button data-modal-hide="static-modal" type="button" className="w-full h-full text-sm font-medium text-white focus:outline-none bg-red-600 rounded-b-lg hover:bg-red-700 hover:text-white focus:z-10 focus:ring-4 focus:ring-gray-100">Tutup</button>
+                            </div>
+                        </div>
+                    </div>
         </div>
 
-        <div id="dropdownSearchSales" className="z-10 hidden bg-white rounded-lg shadow-sm w-60 dark:bg-gray-700">
-            <div className="p-3">
-            <label for="input-group-search" className="sr-only">Search</label>
-            <div className="relative">
-                <div className="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none">
-                <svg className="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
-                </svg>
-                </div>
-                <input type="text" id="input-group-search" className="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Search user"/>
-            </div>
-            </div>
-            <ul className="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownSearchButton">
-            <li>
-                <div className="flex items-center ps-2 rounded-sm hover:bg-gray-100 dark:hover:bg-gray-600">
-                <input id="checkbox-item-11" type="checkbox" value="" className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"/>
-                <label for="checkbox-item-11" className="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded-sm dark:text-gray-300">Bonnie Green</label>
-                </div>
-            </li>
-            <li>
-                <div className="flex items-center ps-2 rounded-sm hover:bg-gray-100 dark:hover:bg-gray-600">
-                    <input checked id="checkbox-item-12" type="checkbox" value="" className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"/>
-                    <label for="checkbox-item-12" className="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded-sm dark:text-gray-300">Jese Leos</label>
-                </div>
-            </li>
-            <li>
-                <div className="flex items-center ps-2 rounded-sm hover:bg-gray-100 dark:hover:bg-gray-600">
-                <input id="checkbox-item-13" type="checkbox" value="" className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"/>
-                <label for="checkbox-item-13" className="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded-sm dark:text-gray-300">Michael Gough</label>
-                </div>
-            </li>
-            <li>
-                <div className="flex items-center ps-2 rounded-sm hover:bg-gray-100 dark:hover:bg-gray-600">
-                <input id="checkbox-item-14" type="checkbox" value="" className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"/>
-                <label for="checkbox-item-14" className="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded-sm dark:text-gray-300">Robert Wall</label>
-                </div>
-            </li>
-            <li>
-                <div className="flex items-center ps-2 rounded-sm hover:bg-gray-100 dark:hover:bg-gray-600">
-                <input id="checkbox-item-15" type="checkbox" value="" className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"/>
-                <label for="checkbox-item-15" className="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded-sm dark:text-gray-300">Joseph Mcfall</label>
-                </div>
-            </li>
-            <li>
-                <div className="flex items-center ps-2 rounded-sm hover:bg-gray-100 dark:hover:bg-gray-600">
-                <input id="checkbox-item-16" type="checkbox" value="" className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"/>
-                <label for="checkbox-item-16" className="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded-sm dark:text-gray-300">Leslie Livingston</label>
-                </div>
-            </li>
-            <li>
-                <div className="flex items-center ps-2 rounded-sm hover:bg-gray-100 dark:hover:bg-gray-600">
-                <input id="checkbox-item-17" type="checkbox" value="" className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"/>
-                <label for="checkbox-item-17" className="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded-sm dark:text-gray-300">Roberta Casas</label>
-                </div>
-            </li>
-            </ul>
-            <a href="#" className="flex items-center p-3 text-sm font-medium text-red-600 border-t border-gray-200 rounded-b-lg bg-gray-50 dark:border-gray-600 hover:bg-gray-100 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-red-500 hover:underline"></a>
-        </div>
     </>
     )
 }

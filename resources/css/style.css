@@ -1,0 +1,15 @@
+/* Menyamarkan tombol pada WebKit (Chrome, Safari, Edge) */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none; /* Menghapus tampilan default */
+  margin: 0; /* Menghilangkan margin */
+}
+
+/* Menyamarkan tombol pada Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.style-rtl {
+    direction: rtl;
+}
