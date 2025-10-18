@@ -10,7 +10,7 @@ class Sales extends Authenticatable
 {
     use HasFactory, Notifiable;
 
-    protected $table = 'sales';
+    protected $table = 'masuser';
     protected $primaryKey = 'namauser';
     public $incrementing = false;
     protected $keyType = 'string';

@@ -16,10 +16,11 @@ class LoginAuth extends Controller
             'password' => ['required'],
         ]);
 
+        $data = Sales::where('namauser', $request->kode_sales)->first();
         
-        if (Auth::guard('sales')->attempt(['namauser' => $request->kode_sales], $request->boolean('remember'))) {
+	if ($data) {
             
-            $request->session()->regenerate();
+            Auth::guard('sales')->login($data);
             
             return redirect()->intended('/barang');
         }
