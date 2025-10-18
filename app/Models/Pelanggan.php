@@ -15,7 +15,7 @@ class Pelanggan extends Model
     protected $keyType = 'string';
 
     protected $fillable = [
-        'ID_CUST','NM_CUST','ALAMAT1','ALAMAT2','KOTA','TELP','EMAIL', 'saldo'
+        'ID_CUST','NM_CUST','ALAMAT1','ALAMAT2','KOTA','TELP','EMAIL', 'saldo', 'ItemsPiutang'
     ];
 
     // public function orders()
