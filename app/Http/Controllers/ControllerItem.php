@@ -152,20 +152,20 @@ class ControllerItem extends Controller
                     FROM TF_RincianNotaPiutang(:kode, :param2, :param3, :tglAwal, :tglAkhir, :tglAwal2, :tglAkhir2, :flag)
                     WHERE sisa_nota <> 0
                 ", [
-                    'kode' => 'MLG00800207',
-                    'param2' => '%',
-                    'param3' => '%',
-                    'tglAwal' => '2020.01.01',
-                    'tglAkhir' => '2025.10.19',
-                    'tglAwal2' => '2020.01.01',
-                    'tglAkhir2' => '2025.10.19',
+                    'kode' => $request->kode_pelanggan,
+                    'param2' => $request->nama_pelanggan,
+                    'param3' => $request->no_nota,
+                    'tglAwal' => Carbon::parse($request->awalTanggal)->format('Y.m.d'),
+                    'tglAkhir' => Carbon::parse($request->sampaiTanggal)->format('Y.m.d'),
+                    'tglAwal2' => Carbon::parse($request->tglbayar1)->format('Y.m.d'),
+                    'tglAkhir2' => Carbon::parse($request->tglbayar2)->format('Y.m.d'),
                     'flag' => 0,
                 ]);
 
         return response()->json($data);
     }
 
-    
+
     public function insertSalesOrder(Request $request)
     {
         $sales = auth("sales")->user();
