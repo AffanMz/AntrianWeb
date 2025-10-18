@@ -13,13 +13,24 @@ class Pelanggan extends Model
     protected $primaryKey = 'ID_CUST';
     public $incrementing = false;
     protected $keyType = 'string';
-
+    protected $visible = [
+        'ID_CUST', 'NM_CUST', 'ALAMAT1', 'ALAMAT2', 'KOTA', 'TELP', 'EMAIL', 'saldo', 'ItemsPiutang'
+    ];
+    
     protected $fillable = [
         'ID_CUST','NM_CUST','ALAMAT1','ALAMAT2','KOTA','TELP','EMAIL', 'saldo', 'ItemsPiutang'
     ];
+
+    protected $appends = ['ItemsPiutang'];
 
     // public function orders()
     // {
     //     return $this->hasMany(OrderHeader::class, 'kode_pelanggan', 'kode_pelanggan');
     // }
+
+
+    public function getItemsPiutangAttribute()
+    {
+        return []; // default kosong, nanti bisa diisi lewat API lain
+    }
 }
