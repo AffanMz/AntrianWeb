@@ -143,6 +143,29 @@ class ControllerItem extends Controller
         return response()->json($barang);
     }
 
+    
+
+    public function getSisaPiutang(Request $request)
+    {
+        $data = DB::select("
+                    SELECT * 
+                    FROM TF_RincianNotaPiutang(:kode, :param2, :param3, :tglAwal, :tglAkhir, :tglAwal2, :tglAkhir2, :flag)
+                    WHERE sisa_nota <> 0
+                ", [
+                    'kode' => 'MLG00800207',
+                    'param2' => '%',
+                    'param3' => '%',
+                    'tglAwal' => '2020.01.01',
+                    'tglAkhir' => '2025.10.19',
+                    'tglAwal2' => '2020.01.01',
+                    'tglAkhir2' => '2025.10.19',
+                    'flag' => 0,
+                ]);
+
+        return response()->json($data);
+    }
+
+    
     public function insertSalesOrder(Request $request)
     {
         $sales = auth("sales")->user();

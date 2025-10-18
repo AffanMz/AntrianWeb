@@ -16,6 +16,7 @@ Route::get('/', function () {
 
 Route::post('/login', [LoginAuth::class, 'login'])->name('login.attempt');
 Route::post('/logout', [LoginAuth::class, 'logout'])->name('logout');
+Route::get('/show-data', [ControllerItem::class, 'getSisaPiutang'])->name('show-data.get');
 
 
 Route::middleware('auth:sales')->group(function () {
