@@ -17,6 +17,7 @@ Route::get('/', function () {
 Route::post('/login', [LoginAuth::class, 'login'])->name('login.attempt');
 Route::post('/logout', [LoginAuth::class, 'logout'])->name('logout');
 Route::get('/show-data', [ControllerItem::class, 'getSisaPiutang'])->name('show-data.get');
+Route::get('/customers', [ControllerItem::class, 'getPelanggan'])->name('customer.get');
 
 
 Route::middleware('auth:sales')->group(function () {
@@ -25,7 +26,6 @@ Route::middleware('auth:sales')->group(function () {
     Route::get('/get-kategori', [ControllerItem::class, 'getKategori'])->name('kategori.get');
     Route::get('/orders', [ControllerItem::class, 'getItems'])->name('items.get');
     Route::get('/order-item', [ControllerItem::class, 'getItem'])->name('item.get');
-    Route::get('/customers', [ControllerItem::class, 'getPelanggan'])->name('customer.get');
     Route::get('/master-customers', [ControllerItem::class, 'getMasterPelanggan'])->name('master_customer.get');
     Route::get('/master-barang', [ControllerItem::class, 'getMasterBarang'])->name('master_Barang.get');
     Route::post('/insertOrder', [ControllerItem::class, 'insertSalesOrder'])->name('insertOrder.post');
