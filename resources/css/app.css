@@ -6,6 +6,7 @@
 @source '../**/*.blade.php';
 @source '../**/*.jsx';
 @source '../**/*.js';
+@source "../../node_modules/flowbite";
 
 @theme {
     --font-sans: 'Lato';

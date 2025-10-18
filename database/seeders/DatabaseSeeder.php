@@ -13,11 +13,15 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        \App\Models\Sales::factory(5)->create();
+        \App\Models\Pelanggan::factory(10)->create();
+        \App\Models\KategoriBarang::factory(5)->create();
+        \App\Models\Barang::factory(20)->create();
+        \App\Models\Gudang::factory(3)->create();
+        \App\Models\OrderHeader::factory(10)->create()->each(function($order) {
+            \App\Models\OrderDetail::factory(3)->create([
+                'id_order' => $order->id_order
+            ]);
+        });
     }
 }
