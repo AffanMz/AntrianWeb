@@ -8,7 +8,7 @@ function Pelanggan({ nama }) {
 
     const fetchData = async (search) => {
         if (loading || !hasMore) return;
-        console.log("/customers" + search + page + limit);
+        console.log("/customers" + search + page + 50);
         try {
             setLoading(true);
             const res = await axios.get("/customers", {
