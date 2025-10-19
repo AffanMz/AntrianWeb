@@ -14,7 +14,7 @@ class Pelanggan extends Model
     public $incrementing = false;
     protected $keyType = 'string';
     protected $visible = [
-        'ID_CUST', 'NM_CUST', 'ALAMAT1', 'ALAMAT2', 'KOTA', 'TELP', 'EMAIL', 'saldo', 'ItemsPiutang'
+        'ID_CUST', 'NM_CUST', 'ALAMAT1', 'ALAMAT2', 'KOTA', 'TELP', 'EMAIL', 'saldo', 'NotaPiutang'
     ];
 
     protected $fillable = [
