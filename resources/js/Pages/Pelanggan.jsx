@@ -41,6 +41,37 @@ function Pelanggan({ nama }) {
         setOrderSelect(selected);
     };
 
+    const getInfoOrder = async (kodePelanggan) => {
+
+        try {
+            const res = await axios.get("/show-data", {
+                params: { 
+                    kode_pelanggan: kodePelanggan,
+                    nama_pelanggan: "%",
+                    no_nota: "%",
+                    awalTanggal: "2025-10-01",
+                    sampaiTanggal: "2025-10-19",
+                    tglbayar1: "2025-10-01",
+                    tglbayar2: "2025-10-18",
+                }
+            });
+            
+            const dataPiutang = res.data;
+
+            setCustomer(prevList =>
+                prevList.map(item => 
+                    item.kode_pelanggan === kodePelanggan
+                        ? { ...item, ItemsPiutang: dataPiutang } // tambahkan / update ItemsPiutang
+                        : item
+                )
+            );
+        } 
+        catch (err) {
+            console.error("Gagal load data:", err);
+        }
+
+    };
+
     
     const [search, setSearch] = useState("");
     const [listData, setCustomer] = useState([]);
@@ -97,6 +128,7 @@ function Pelanggan({ nama }) {
                         data-accordion-target={`#accordion-arrow-icon-body-${data.ID_CUST}`} 
                         aria-expanded="false" 
                         aria-controls={`accordion-arrow-icon-body-${data.ID_CUST}`}
+                        onClick={() => getInfoOrder(data.ID_CUST)}
                         >
                             <div className="flex w-full flex-col gap-2 px-3 py-3">
                                 <div className="w-full">
@@ -126,13 +158,13 @@ function Pelanggan({ nama }) {
                                     </div>
                                     <div className="w-[10%] flex justify-center items-center">
                                         {
-                                           // data.orders.length >= 1 ?
-                                           //     <div className="p-1.5 pt-2 bg-transparent rounded-full text-gray-600">
-                                           //         <svg data-accordion-icon className="w-3 h-3 rotate-180 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
-                                           //             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5"/>
-                                           //        </svg>
-                                           //     </div>
-                                           //     :
+                                           data.NotaPiutang.length >= 0 ?
+                                               <div className="p-1.5 pt-2 bg-transparent rounded-full text-gray-600">
+                                                   <svg data-accordion-icon className="w-3 h-3 rotate-180 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+                                                       <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5"/>
+                                                  </svg>
+                                               </div>
+                                               :
                                                 null
                                         }
                                     </div>
@@ -142,25 +174,28 @@ function Pelanggan({ nama }) {
                     </h2>
 
                     {
-                        // data.orders.length >= 1 ? 
-                        //     <div id={`accordion-arrow-icon-body-${data.ID_CUST}`} className="hidden" aria-labelledby={`accordion-arrow-icon-heading-${data.ID_CUST}`}>
-                        //         <div className="p-2 border flex flex-col gap-2 border-t-0 border-gray-200 dark:border-gray-700">
-                        //             {
-                        //                 data.orders.map((detail) => (
-                        //                     <button data-modal-target="static-modal" onClick={() => selectOrder(data.ID_CUST,detail.no_order)} data-modal-toggle="static-modal" className="w-full flex flex-row p-2 px-4 bg-gray-100 hover:bg-gray-200 rounded-lg">
-                        //                         <div className="w-1/2 flex flex-col items-start">
-                        //                             <h3 className="font-extrabold text-gray-800 text-sm">{detail.no_order}</h3>
-                        //                             <h3 className="italic text-xs">{detail.tgl_order}</h3>
-                        //                         </div>
-                        //                         <div className="w-1/2 flex flex-col items-end justify-center ">
-                        //                             <h3 className="font-bold text-[#FF3033] text-sm" >Rp. {detail.total_netto.toLocaleString()}</h3>
-                        //                         </div>
-                        //                     </button>
-                        //                 ))
-                        //             }
-                        //         </div>
-                        //     </div>
-                        // :
+                        data.NotaPiutang.length >= 1 ? 
+                            <div id={`accordion-arrow-icon-body-${data.ID_CUST}`} className="hidden" aria-labelledby={`accordion-arrow-icon-heading-${data.ID_CUST}`}>
+                                <div className="p-2 border flex flex-col gap-2 border-t-0 border-gray-200 dark:border-gray-700">
+                                    {
+                                        data.NotaPiutang.map((detail) => (
+                                            <button data-modal-target="static-modal" onClick={() => selectOrder(data.ID_CUST,detail.no_nota)} data-modal-toggle="static-modal" className="w-full flex flex-row p-2 px-4 bg-gray-100 hover:bg-gray-200 rounded-lg">
+                                                <div className="w-1/2 flex flex-col items-start">
+                                                    <h3 className="font-extrabold text-gray-800 text-sm">{detail.no_nota}</h3>
+                                                    <h3 className="italic text-xs">{detail.tgl_nota}</h3>
+                                                </div>
+                                                <div className="w-1/2 flex flex-col items-end justify-center ">
+                                                    <h3 className="font-bold text-[#FF3033] text-sm" >Rp. {detail.nilai_nota.toLocaleString()}</h3>
+                                                </div>
+                                                <div className="w-1/2 flex flex-col items-end justify-center ">
+                                                    <h3 className="font-bold text-[#FF3033] text-sm" >Rp. {detail.sisa_nota.toLocaleString()}</h3>
+                                                </div>
+                                            </button>
+                                        ))
+                                    }
+                                </div>
+                            </div>
+                        :
                         null
                     }
 

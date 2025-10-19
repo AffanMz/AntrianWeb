@@ -16,12 +16,12 @@ class Pelanggan extends Model
     protected $visible = [
         'ID_CUST', 'NM_CUST', 'ALAMAT1', 'ALAMAT2', 'KOTA', 'TELP', 'EMAIL', 'saldo', 'ItemsPiutang'
     ];
-    
+
     protected $fillable = [
-        'ID_CUST','NM_CUST','ALAMAT1','ALAMAT2','KOTA','TELP','EMAIL', 'saldo', 'ItemsPiutang'
+        'ID_CUST','NM_CUST','ALAMAT1','ALAMAT2','KOTA','TELP','EMAIL', 'saldo', 'NotaPiutang'
     ];
 
-    protected $appends = ['ItemsPiutang'];
+    protected $appends = ['NotaPiutang'];
 
     // public function orders()
     // {
@@ -29,7 +29,7 @@ class Pelanggan extends Model
     // }
 
 
-    public function getItemsPiutangAttribute()
+    public function getNotaPiutangAttribute()
     {
         return []; // default kosong, nanti bisa diisi lewat API lain
     }

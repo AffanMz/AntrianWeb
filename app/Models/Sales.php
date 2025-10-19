@@ -10,13 +10,13 @@ class Sales extends Authenticatable
 {
     use HasFactory, Notifiable;
 
-    protected $table = 'masuser';
-    protected $primaryKey = 'namauser';
+    protected $table = 'MASSALES';
+    protected $primaryKey = 'ID_SALES';
     public $incrementing = false;
     protected $keyType = 'string';
 
     protected $fillable = [
-        'pass', 'namauser'
+        'pass', 'ID_SALES', 'NM_SALES'
     ];
 
     protected $hidden = [
