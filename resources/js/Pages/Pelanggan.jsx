@@ -121,9 +121,9 @@ function Pelanggan({ nama }) {
 
         <div id="accordion-arrow-icon" className="" data-accordion="open">
         {
-            listData.filter(pelanggan => /^[a-zA-Z0-9_-]+$/.test(pelanggan.ID_CUST)) // hanya ID_CUST valid
-            .map((pelanggan, index) => {
-                    const safeId = pelanggan.ID_CUST; // aman karena sudah difilter
+            listData.filter(data => /^[a-zA-Z0-9_-]+$/.test(data.ID_CUST)) // hanya ID_CUST valid
+            .map((data, index) => {
+                    const safeId = data.ID_CUST; // aman karena sudah difilter
                     return (
                     <>
                         <h2 id={`#accordion-arrow-icon-heading-${safeId}`}>
