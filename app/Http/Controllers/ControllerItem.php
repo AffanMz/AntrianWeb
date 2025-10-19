@@ -77,7 +77,7 @@ class ControllerItem extends Controller
     public function getPelanggan(Request $request)
     {
         $search = $request->input('search');
-        $limit = $request->input('limit', 100); // default 100 data
+        $limit = $request->input('limit', 50); // default 100 data
         $query = Pelanggan::query();
         $search = $request->input('search');
         
