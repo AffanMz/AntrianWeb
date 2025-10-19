@@ -148,13 +148,13 @@ function Pelanggan({ nama }) {
                                         <h2 className="font-extrabold text-xs text-[#3090FF]">{(15000).toLocaleString()}</h2>
                                     </div>
 
-                                    <button type="button" className="w-[45%] bg-[#FF303320] p-1.5 rounded-sm flex gap-3"
+                                    <button type="button" className="w-[45%] bg-[#FF303320] cursor-pointer justify-between p-1.5 rounded-sm flex gap-3"
                                     data-accordion-target={`#accordion-arrow-icon-body-${data.ID_CUST}`} 
                                     aria-expanded="false" 
                                     aria-controls={`accordion-arrow-icon-body-${data.ID_CUST}`}
                                     onClick={() => getInfoOrder(data.ID_CUST)}
                                     >
-                                        <div className="bg-[#FF303320] p-1.5 rounded-sm">
+                                        <div className="p-1.5 rounded-sm">
                                             <h3 className="italic font-bold text-xs text-[#FF3033]">Piutang :</h3>
                                             <h2 className="font-extrabold text-xs text-[#FF3033]">{(10000).toLocaleString()}</h2>
                                         </div>
