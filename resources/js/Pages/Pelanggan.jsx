@@ -42,29 +42,29 @@ function Pelanggan({ nama }) {
     };
 
     const getInfoOrder = async (kodePelanggan) => {
-        console.log("berjalan");
+        console.log("berjalan "+ kodePelanggan);
         try {
             const res = await axios.get("/show-data", {
                 params: { 
                     kode_pelanggan: kodePelanggan,
                     nama_pelanggan: "%",
                     no_nota: "%",
-                    awalTanggal: "2025-10-01",
+                    awalTanggal: "2025-01-01",
                     sampaiTanggal: "2025-10-19",
-                    tglbayar1: "2025-10-01",
-                    tglbayar2: "2025-10-18",
+                    tglbayar1: "2025-01-01",
+                    tglbayar2: "2025-10-19",
                 }
             });
             
-            const dataPiutang = res.data;
-
             setCustomer(prevList =>
                 prevList.map(item => 
                     item.kode_pelanggan === kodePelanggan
-                        ? { ...item, NotaPiutang: dataPiutang } // tambahkan / update ItemsPiutang
+                        ? { ...item, NotaPiutang: res.data } // tambahkan / update ItemsPiutang
                         : item
                 )
             );
+
+            console.log(res.data);
         } 
         catch (err) {
             console.error("Gagal load data:", err);
