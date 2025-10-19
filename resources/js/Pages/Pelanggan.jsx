@@ -42,7 +42,7 @@ function Pelanggan({ nama }) {
     };
 
     const getInfoOrder = async (kodePelanggan) => {
-
+        console.log("berjalan");
         try {
             const res = await axios.get("/show-data", {
                 params: { 
@@ -126,7 +126,7 @@ function Pelanggan({ nama }) {
                     const safeId = data.ID_CUST; // aman karena sudah difilter
                     return (
                     <>
-                        <h2 id={`#accordion-arrow-icon-heading-${safeId}`}>
+                        <h2 key={index} id={`#accordion-arrow-icon-heading-${safeId}`} onClick={() => getInfoOrder(safeId)}>
                             <div className="flex items-end justify-between text-start w-full font-medium rtl:text-right text-gray-500 border border-gray-200 hover:bg-gray-100">
                                 <div className="flex w-full flex-col gap-2 px-3 py-3">
                                     <div className="w-full">
@@ -155,7 +155,6 @@ function Pelanggan({ nama }) {
                                         data-accordion-target={`#accordion-arrow-icon-body-${safeId}`} 
                                         aria-expanded="false" 
                                         aria-controls={`accordion-arrow-icon-body-${safeId}`}
-                                        onClick={() => getInfoOrder(safeId)}
                                         >
                                             <div className="p-1.5 rounded-sm">
                                                 <h3 className="italic font-bold text-xs text-[#FF3033]">Piutang :</h3>
