@@ -6,15 +6,15 @@ import { useEffect, useRef, useState } from "react";
 
 function Pelanggan({ nama }) {
 
-    const fetchData = async (search) => {
+    const fetchData = async (search, PerPage = page) => {
         if (loading || !hasMore) return;
-        console.log("/customers" + search + page + 50);
+        console.log("/customers" + search + PerPage + 50);
         try {
             setLoading(true);
             const res = await axios.get("/customers", {
                 params: {
                     search,
-                    page,
+                    PerPage,
                     limit: 50,
                 },
             });
@@ -29,7 +29,7 @@ function Pelanggan({ nama }) {
             }
 
             setHasMore(!isLastPage);
-            setPage((prev) => prev + 1);
+            setPage(PerPage + 1);
         } 
         catch (err) {
             console.error("Gagal load data:", err);
@@ -49,7 +49,7 @@ function Pelanggan({ nama }) {
 
         setTypingTimeout(
             setTimeout(() => {
-                fetchData(value);
+                fetchData(value, 1);
             }, 500)
         );
     };
