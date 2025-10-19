@@ -171,7 +171,7 @@ function Pelanggan({ nama }) {
                             const safeId = /^[a-zA-Z0-9]+$/.test(data.ID_CUST) ? data.ID_CUST : generateRandomId(6);
                             return (
                             <>
-                                <h2 key={index} id={`#accordion-arrow-icon-heading-${safeId}`} onClick={() => getInfoOrder(safeId)}>
+                                <h2 id={`#accordion-arrow-icon-heading-${safeId}`} onClick={() => getInfoOrder(safeId)}>
                                     <div className="flex items-end justify-between text-start w-full font-medium rtl:text-right text-gray-500 border border-gray-200 hover:bg-gray-100">
                                         <div className="flex w-full flex-col gap-2 px-3 py-3">
                                             <div className="w-full">
