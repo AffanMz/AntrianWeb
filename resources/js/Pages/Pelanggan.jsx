@@ -22,8 +22,12 @@ function Pelanggan({ nama }) {
             const newData = res.data.data;
             const isLastPage = res.data.current_page >= res.data.last_page;
 
+            if (page = 1) {
+                setCustomer(newData);
+            } else {
+                setCustomer((prev) => [...prev, ...newData]);
+            }
 
-            setCustomer((prev) => [...prev, ...newData]);
             setHasMore(!isLastPage);
             setPage((prev) => prev + 1);
         } 
