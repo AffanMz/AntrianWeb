@@ -6,10 +6,15 @@ import { useEffect, useRef, useState } from "react";
 
 function Barang({ nama }) {
 
-    const fetchData = async (value) => {
+    const fetchData = async (value = search, kategoriKey = selected , statusKey = selectedStatus) => {
         try {
             const res = await axios.get("/master-barang", {
-                params: { search: value }
+                params: 
+                { 
+                    search: value,
+                    kategori: kategoriKey,
+                    status: statusKey,
+                }
             });
             
             setBarang(res.data);
@@ -86,7 +91,7 @@ function Barang({ nama }) {
     const dropdownRef = useRef(null);
     const dropdownRefStatus = useRef(null);
     const [selected, setSelected] = useState("Semua Kategori");
-    const [selectedStatus, setSelectedStatus] = useState("Campur");
+    const [selectedStatus, setSelectedStatus] = useState("Ada");
     const [open, setOpen] = useState(false);
     const [openStatus, setOpenStatus] = useState(false);
     const [selectedKode, setKodeSelected] = useState("");

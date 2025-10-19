@@ -80,16 +80,6 @@ class ControllerItem extends Controller
         $limit = $request->input('limit', 50); // default 100 data
         $query = Pelanggan::query();
         $search = $request->input('search');
-        
-        // $sales = auth("sales")->user();
-        // $query = Pelanggan::with(['orders.details.barang', 'orders.sales']);
-
-        // $query = Pelanggan::with([
-        //     'orders' => function ($q) use ($sales) {
-        //         $q->where('kode_sales', $sales->kode_sales) // filter berdasarkan sales login
-        //         ->with(['details.barang', 'sales']);
-        //     }
-        // ]);
 
         if (!empty($search)) {
             $columns = ['ID_CUST', 'NM_CUST'];
@@ -129,6 +119,8 @@ class ControllerItem extends Controller
     public function getMasterBarang(Request $request)
     {
         $search = $request->input('search');
+        $status = $request->input('status');
+        $kategori = $request->input('kategori');
         $query = Barang::query();
 
         if (!empty($search)) {
@@ -139,6 +131,21 @@ class ControllerItem extends Controller
                     $q->orWhere($col, 'LIKE', "%{$search}%");
                 }
             });
+        }
+
+        if ($kategori != "Semua Kategori") {
+            $query->where('jenis', $kategori);
+        }
+
+        if ($status != "Campur") {
+            if ($status == "Ada") {
+                $query->where('saldo', '>=', 1);
+            } else {
+                $query->where(function ($q) {
+                    $q->where('saldo', '<=', 0)
+                    ->orWhereNull('saldo');
+                });
+            }
         }
 
         $barang = $query->get();

@@ -80,6 +80,15 @@ function Pelanggan({ nama }) {
 
     };
 
+
+    const generateRandomId = (length = 6) => {
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        let result = '';
+        for (let i = 0; i < length; i++) {
+            result += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return result;
+    };
     
     const [search, setSearch] = useState("");
     const [listData, setCustomer] = useState([]);
@@ -138,7 +147,7 @@ function Pelanggan({ nama }) {
                             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
                         </svg>
                     </div>
-                    <input type="text" id="voice-search" class="bg-[#3090FF20] text-gray-500 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 pe-[3rem] p-2.5 focus:outline-0" value={search} onChange={(e) => handleChange(e)} placeholder="Cari Pengguna..." required />
+                    <input type="text" id="voice-search" class="bg-[#3090FF20] text-gray-500 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 pe-[3rem] p-2.5 focus:outline-0" value={search} onChange={handleChange} placeholder="Cari Pengguna..." required />
                     <button type="button" class="absolute inset-y-0 end-0 flex items-center pe-3">
                         <div className="p-0.5 bg-gray-400 hover:bg-gray-300 rounded-full text-white">
                             <svg xmlns="http://www.w3.org/2000/svg" height="15px" viewBox="0 -960 960 960" width="15px" fill="currentColor">
@@ -156,16 +165,19 @@ function Pelanggan({ nama }) {
         <div id="accordion-arrow-icon" className="" data-accordion="open">
             <>
                 {   
-                    listData.filter(data => /^[a-zA-Z0-9_-]+$/.test(data.ID_CUST)) // hanya ID_CUST valid
-                    .map((data, index) => {
-                            const safeId = data.ID_CUST; // aman karena sudah difilter
+                    
+                    listData.map(data => {
+                            
+                            const safeId = /^[a-zA-Z0-9]+$/.test(data.ID_CUST) ? data.ID_CUST : generateRandomId(6);
                             return (
                             <>
                                 <h2 key={index} id={`#accordion-arrow-icon-heading-${safeId}`} onClick={() => getInfoOrder(safeId)}>
                                     <div className="flex items-end justify-between text-start w-full font-medium rtl:text-right text-gray-500 border border-gray-200 hover:bg-gray-100">
                                         <div className="flex w-full flex-col gap-2 px-3 py-3">
                                             <div className="w-full">
-                                                <h3 className="font-bold text-base text-gray-900 -mt-1.5">{data.NM_CUST}</h3>
+                                                <h3 className="font-bold text-sm text-gray-900 -mt-1.5">  {data.NM_CUST} - {data.ID_CUST}
+
+                                                </h3>
                                             </div>
 
                                             <div className="flex flex-row bg-[#1AC94E] p-2 rounded-sm" >
@@ -177,13 +189,13 @@ function Pelanggan({ nama }) {
                                                 </div>
                                             </div>
                                             <div className="flex flex-row gap-2">
-                                                <div className="w-[20%] bg-gray-200 p-1.5 rounded-sm">
-                                                    <h3 className="italic font-bold text-xs text-gray-900">Top :</h3>
-                                                    <h2 className="font-bold text-xs text-gray-900">{10} Hari</h2>
+                                                <div className="w-[20%] flex justify-start items-center bg-gray-200 p-1.5 rounded-sm">
+                                                    <h3 className="italic font-bold text-[10px] sm:text-sm  text-gray-900">Top :</h3>
+                                                    <h2 className="font-bold text-xs text-gray-900">{data.TEMPO} Hari</h2>
                                                 </div>
-                                                <div className="w-[35%] bg-[#3090FF20] p-1.5 rounded-sm">
-                                                    <h3 className="italic font-bold text-xs text-[#3090FF]">Sisa Plafon :</h3>
-                                                    <h2 className="font-extrabold text-xs text-[#3090FF]">{(15000).toLocaleString()}</h2>
+                                                <div className="w-[35%] flex justify-start items-center bg-[#3090FF20] p-1.5 rounded-sm">
+                                                    <h3 className="italic font-bold text-[10px] sm:text-sm text-[#3090FF]">Sisa Plafon :</h3>
+                                                    <h2 className="font-extrabold text-xs text-[#3090FF]">{(data.PLAFONT - data.saldo).toLocaleString()}</h2>
                                                 </div>
 
                                                 <button type="button" className="w-[45%] bg-[#FF303320] cursor-pointer justify-between p-1.5 rounded-sm flex gap-3"
@@ -193,7 +205,7 @@ function Pelanggan({ nama }) {
                                                 >
                                                     <div className="p-1.5 rounded-sm">
                                                         <h3 className="italic font-bold text-xs text-[#FF3033]">Piutang :</h3>
-                                                        <h2 className="font-extrabold text-xs text-[#FF3033]">{(10000).toLocaleString()}</h2>
+                                                        <h2 className="font-extrabold text-xs text-[#FF3033]">{(data.saldo).toLocaleString()}</h2>
                                                     </div>
                                                     <div className="flex justify-center items-center">
                                                         {
@@ -221,7 +233,7 @@ function Pelanggan({ nama }) {
                                                 {
                                                     data.NotaPiutang.map((detail) => (
                                                         // <button data-modal-target="static-modal" onClick={() => selectOrder(data.ID_CUST,detail.no_nota)} data-modal-toggle="static-modal" className="w-full flex flex-row p-2 px-4 bg-gray-100 hover:bg-gray-200 rounded-lg">
-                                                        <button  onClick={() => selectOrder(safeId,detail.no_nota)} data-modal-toggle="static-modal" className="w-full flex flex-row p-2 px-4 bg-gray-100 hover:bg-gray-200 rounded-lg">
+                                                        <button  onClick={() => selectOrder(safeId,detail.no_nota)} className="w-full flex flex-row p-2 px-4 bg-gray-100 hover:bg-gray-200 rounded-lg">
                                                             <div className="w-1/2 flex flex-col items-start">
                                                                 <h3 className="font-extrabold text-gray-800 text-sm">{detail.no_nota}</h3>
                                                                 <h3 className="italic text-xs">{detail.tgl_nota}</h3>
@@ -246,7 +258,7 @@ function Pelanggan({ nama }) {
                     )
                 }
 
-                <div className="text-center mt-4">
+                <div className="text-center mt-4 mb-5">
                     {loading && <p>🔄 Memuat data...</p>}
                     {!loading && hasMore && (
                         <button
