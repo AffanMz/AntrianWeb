@@ -77,8 +77,11 @@ class ControllerItem extends Controller
     public function getPelanggan(Request $request)
     {
         $search = $request->input('search');
-        $sales = auth("sales")->user();
+        $limit = $request->input('limit', 100); // default 100 data
         $query = Pelanggan::query();
+        $search = $request->input('search');
+        
+        // $sales = auth("sales")->user();
         // $query = Pelanggan::with(['orders.details.barang', 'orders.sales']);
 
         // $query = Pelanggan::with([
@@ -98,7 +101,7 @@ class ControllerItem extends Controller
             });
         }
 
-        $pelanggan = $query->get();
+        $pelanggan = $query->paginate($limit);
 
         return response()->json($pelanggan);
     }
