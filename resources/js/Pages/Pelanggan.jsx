@@ -6,32 +6,33 @@ import { useEffect, useRef, useState } from "react";
 
 function Pelanggan({ nama }) {
 
-    const fetchData = async (search, PerPage = page) => {
+    const fetchData = async (searchValue = search, pageParam = page) => {
         if (loading || !hasMore) return;
-        console.log("/customers" + search + PerPage + 50);
+
         try {
             setLoading(true);
+
             const res = await axios.get("/customers", {
                 params: {
-                    search,
-                    PerPage,
-                    limit: 50,
+                search: searchValue,
+                page: pageParam,
+                limit: 50,
                 },
             });
-            
-            const newData = res.data.data;
+
+            const newData = res.data.data || [];
             const isLastPage = res.data.current_page >= res.data.last_page;
 
-            if (page == 1) {
-                setCustomer(newData);
+            if (pageParam === 1) {
+                setListData(newData);
             } else {
-                setCustomer((prev) => [...prev, ...newData]);
+                setListData((prev) => [...prev, ...newData]);
             }
 
             setHasMore(!isLastPage);
-            setPage(PerPage + 1);
-        } 
-        catch (err) {
+            setPage(pageParam + 1);
+
+        } catch (err) {
             console.error("Gagal load data:", err);
         } finally {
             setLoading(false);
@@ -39,19 +40,8 @@ function Pelanggan({ nama }) {
     };
 
     const handleChange = (e) => {
-        const value = e.target.value;
-        setSearch(value);
+        setSearch(e.target.value);
         setPage(1);
-
-        if (typingTimeout) {
-            clearTimeout(typingTimeout);
-        }
-
-        setTypingTimeout(
-            setTimeout(() => {
-                fetchData(value, 1);
-            }, 500)
-        );
     };
 
     const selectOrder = (kodePelanggan,orderNo) => {
@@ -110,6 +100,18 @@ function Pelanggan({ nama }) {
            initFlowbite();
        }
    }, [listData]);
+
+    useEffect(() => {
+        if (typingTimeout) clearTimeout(typingTimeout);
+
+        const timeout = setTimeout(() => {
+            fetchData(search, 1); // Selalu reset ke page 1 ketika mengetik baru
+        }, 500);
+
+        setTypingTimeout(timeout);
+
+        return () => clearTimeout(timeout);
+    }, [search]);
 
     // useEffect(() => {
     //     const handleScroll = () => {
