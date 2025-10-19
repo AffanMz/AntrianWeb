@@ -191,11 +191,11 @@ function Pelanggan({ nama }) {
                                             <div className="flex flex-row gap-2">
                                                 <div className="w-[20%] flex justify-start items-center bg-gray-200 p-1.5 rounded-sm">
                                                     <h3 className="italic font-bold text-[10px] sm:text-sm  text-gray-900">Top :</h3>
-                                                    <h2 className="font-bold text-xs text-gray-900">{data.TEMPO} Hari</h2>
+                                                    <h2 className="font-bold text-xs text-gray-900">{data.TEMPO == null ? 0 : data.TEMPO} Hari</h2>
                                                 </div>
                                                 <div className="w-[35%] flex justify-start items-center bg-[#3090FF20] p-1.5 rounded-sm">
                                                     <h3 className="italic font-bold text-[10px] sm:text-sm text-[#3090FF]">Sisa Plafon :</h3>
-                                                    <h2 className="font-extrabold text-xs text-[#3090FF]">{(data.PLAFONT - data.saldo).toLocaleString()}</h2>
+                                                    <h2 className="font-extrabold text-xs text-[#3090FF]">{((data.PLAFONT ?? 0) - (data.saldo ?? 0 )).toLocaleString()}</h2>
                                                 </div>
 
                                                 <button type="button" className="w-[45%] bg-[#FF303320] cursor-pointer justify-between p-1.5 rounded-sm flex gap-3"
@@ -205,7 +205,7 @@ function Pelanggan({ nama }) {
                                                 >
                                                     <div className="p-1.5 rounded-sm">
                                                         <h3 className="italic font-bold text-xs text-[#FF3033]">Piutang :</h3>
-                                                        <h2 className="font-extrabold text-xs text-[#FF3033]">{(data.saldo).toLocaleString()}</h2>
+                                                        <h2 className="font-extrabold text-xs text-[#FF3033]">{(data.saldo ?? 0).toLocaleString()}</h2>
                                                     </div>
                                                     <div className="flex justify-center items-center">
                                                         {
@@ -239,10 +239,10 @@ function Pelanggan({ nama }) {
                                                                 <h3 className="italic text-xs">{detail.tgl_nota}</h3>
                                                             </div>
                                                             <div className="w-1/2 flex flex-col items-end justify-center ">
-                                                                <h3 className="font-bold text-[#FF3033] text-sm" >Rp. {detail.nilai_nota.toLocaleString()}</h3>
+                                                                <h3 className="font-bold text-[#FF3033] text-sm" >Rp. {(detail.nilai_nota ?? 0).toLocaleString()}</h3>
                                                             </div>
                                                             <div className="w-1/2 flex flex-col items-end justify-center ">
-                                                                <h3 className="font-bold text-[#FF3033] text-sm" >Rp. {detail.sisa_nota.toLocaleString()}</h3>
+                                                                <h3 className="font-bold text-[#FF3033] text-sm" >Rp. {(detail.sisa_nota ?? 0).toLocaleString()}</h3>
                                                             </div>
                                                         </button>
                                                     ))

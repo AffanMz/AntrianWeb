@@ -6,8 +6,9 @@ import { useEffect, useRef, useState } from "react";
 
 function Barang({ nama }) {
 
-    const fetchData = async (value = search, kategoriKey = selected , statusKey = selectedStatus) => {
+    const fetchData = async (value = search, kategoriKey = selectedKode , statusKey = selectedStatus) => {
         try {
+            console.log(search + "/" + kategoriKey + "/" + statusKey); 
             const res = await axios.get("/master-barang", {
                 params: 
                 { 
@@ -72,12 +73,13 @@ function Barang({ nama }) {
     const pilihKategori = (nama, kode) => {
         setSelected(nama);
         setKodeSelected(kode);
-        fetchData();
+        fetchData(search, kode, selectedStatus);
         setOpen(false); // tutup dropdown
     };
 
     const pilihStatus = (nama) => {
         setSelectedStatus(nama);
+        fetchData(search, selectedKode, nama);
         setOpenStatus(false); // tutup dropdown
     };
 
@@ -94,7 +96,7 @@ function Barang({ nama }) {
     const [selectedStatus, setSelectedStatus] = useState("Ada");
     const [open, setOpen] = useState(false);
     const [openStatus, setOpenStatus] = useState(false);
-    const [selectedKode, setKodeSelected] = useState("");
+    const [selectedKode, setKodeSelected] = useState("Semua Kategori");
     
 
     // 1. Ambil data hanya sekali saat mount
