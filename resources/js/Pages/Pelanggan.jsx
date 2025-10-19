@@ -83,11 +83,11 @@ function Pelanggan({ nama }) {
         fetchData("");
     }, []);
 
-   // useEffect(() => {
-   //     if (listData.length > 0) {
-   //         initFlowbite();
-   //     }
-   // }, [listData]);
+   useEffect(() => {
+       if (listData.length > 0) {
+           initFlowbite();
+       }
+   }, [listData]);
     
 
 
