@@ -124,12 +124,7 @@ function Pelanggan({ nama }) {
             listData.map((data) => (
                 <>
                     <h2 id={`#accordion-arrow-icon-heading-${data.ID_CUST}`}>
-                        <button type="button" className="flex items-end justify-between text-start w-full font-medium rtl:text-right text-gray-500 border border-gray-200 hover:bg-gray-100"
-                        data-accordion-target={`#accordion-arrow-icon-body-${data.ID_CUST}`} 
-                        aria-expanded="false" 
-                        aria-controls={`accordion-arrow-icon-body-${data.ID_CUST}`}
-                        onClick={() => getInfoOrder(data.ID_CUST)}
-                        >
+                        <div className="flex items-end justify-between text-start w-full font-medium rtl:text-right text-gray-500 border border-gray-200 hover:bg-gray-100">
                             <div className="flex w-full flex-col gap-2 px-3 py-3">
                                 <div className="w-full">
                                     <h3 className="font-bold text-base text-gray-900 -mt-1.5">{data.NM_CUST}</h3>
@@ -152,29 +147,38 @@ function Pelanggan({ nama }) {
                                         <h3 className="italic font-bold text-xs text-[#3090FF]">Sisa Plafon :</h3>
                                         <h2 className="font-extrabold text-xs text-[#3090FF]">{(15000).toLocaleString()}</h2>
                                     </div>
-                                    <div className="w-[35%] bg-[#FF303320] p-1.5 rounded-sm">
-                                        <h3 className="italic font-bold text-xs text-[#FF3033]">Piutang :</h3>
-                                        <h2 className="font-extrabold text-xs text-[#FF3033]">{(10000).toLocaleString()}</h2>
-                                    </div>
-                                    <div className="w-[10%] flex justify-center items-center">
-                                        {
-                                           data.NotaPiutang.length >= 0 ?
-                                               <div className="p-1.5 pt-2 bg-transparent rounded-full text-gray-600">
-                                                   <svg data-accordion-icon className="w-3 h-3 rotate-180 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
-                                                       <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5"/>
-                                                  </svg>
-                                               </div>
-                                               :
-                                                null
-                                        }
-                                    </div>
+
+                                    <button type="button" className="w-[45%] bg-[#FF303320] p-1.5 rounded-sm flex gap-3"
+                                    data-accordion-target={`#accordion-arrow-icon-body-${data.ID_CUST}`} 
+                                    aria-expanded="false" 
+                                    aria-controls={`accordion-arrow-icon-body-${data.ID_CUST}`}
+                                    onClick={() => getInfoOrder(data.ID_CUST)}
+                                    >
+                                        <div className="bg-[#FF303320] p-1.5 rounded-sm">
+                                            <h3 className="italic font-bold text-xs text-[#FF3033]">Piutang :</h3>
+                                            <h2 className="font-extrabold text-xs text-[#FF3033]">{(10000).toLocaleString()}</h2>
+                                        </div>
+                                        <div className="flex justify-center items-center">
+                                            {
+                                            data.NotaPiutang.length >= 0 ?
+                                                <div className="p-1.5 pt-2 bg-transparent rounded-full text-gray-600">
+                                                    <svg data-accordion-icon className="w-3 h-3 rotate-180 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+                                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5"/>
+                                                    </svg>
+                                                </div>
+                                                :
+                                                    null
+                                            }
+                                        </div>
+                                    </button>
                                 </div>
                             </div>
-                        </button>
+                        
+                        </div>
                     </h2>
 
                     {
-                        data.NotaPiutang.length >= 1 ? 
+                        data.NotaPiutang.length >= 0 ? 
                             <div id={`accordion-arrow-icon-body-${data.ID_CUST}`} className="hidden" aria-labelledby={`accordion-arrow-icon-heading-${data.ID_CUST}`}>
                                 <div className="p-2 border flex flex-col gap-2 border-t-0 border-gray-200 dark:border-gray-700">
                                     {
