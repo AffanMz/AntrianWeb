@@ -106,15 +106,15 @@ function Pelanggan({ nama }) {
        }
    }, [listData]);
 
-    useEffect(() => {
-        const handleScroll = () => {
-            if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 300) {
-            fetchData();
-            }
-        };
-        window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, [page, hasMore]);
+    // useEffect(() => {
+    //     const handleScroll = () => {
+    //         if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 300) {
+    //         fetchData();
+    //         }
+    //     };
+    //     window.addEventListener("scroll", handleScroll);
+    //     return () => window.removeEventListener("scroll", handleScroll);
+    // }, [page, hasMore]);
         
 
 
@@ -238,7 +238,7 @@ function Pelanggan({ nama }) {
                         )}
                     )
                 }
-                
+
                 <div className="text-center mt-4">
                     {loading && <p>🔄 Memuat data...</p>}
                     {!loading && hasMore && (
