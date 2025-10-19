@@ -58,13 +58,13 @@ function Pelanggan({ nama }) {
             
             setCustomer(prevList =>
                 prevList.map(item => 
-                    item.kode_pelanggan === kodePelanggan
+                    item.ID_CUST === kodePelanggan
                         ? { ...item, NotaPiutang: res.data } // tambahkan / update ItemsPiutang
                         : item
                 )
             );
 
-            console.log(res.data);
+            console.log(listData);
         } 
         catch (err) {
             console.error("Gagal load data:", err);
