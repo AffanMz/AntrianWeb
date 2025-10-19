@@ -61,7 +61,7 @@ function Pelanggan({ nama }) {
             setCustomer(prevList =>
                 prevList.map(item => 
                     item.kode_pelanggan === kodePelanggan
-                        ? { ...item, ItemsPiutang: dataPiutang } // tambahkan / update ItemsPiutang
+                        ? { ...item, NotaPiutang: dataPiutang } // tambahkan / update ItemsPiutang
                         : item
                 )
             );
