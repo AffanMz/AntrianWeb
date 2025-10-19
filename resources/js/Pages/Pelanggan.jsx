@@ -15,7 +15,7 @@ function Pelanggan({ nama }) {
                 params: {
                     search,
                     page,
-                    limit: 100,
+                    limit: 50,
                 },
             });
             
