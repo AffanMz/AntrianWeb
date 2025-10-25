@@ -8,7 +8,7 @@ function Pelanggan({ nama }) {
 
     const fetchData = async (searchValue = search, pageParam = page) => {
         if (loading) return;
-
+        if (pageParam > 1) 
         try {
             setLoading(true);
 
@@ -98,6 +98,7 @@ function Pelanggan({ nama }) {
 
     const [page, setPage] = useState(1);
     const [hasMore, setHasMore] = useState(true);
+    const [LoadingMengetik, setLoadingMengetik] = useState(false);
     const [loading, setLoading] = useState(false);
 
     useEffect(() => {
@@ -112,9 +113,11 @@ function Pelanggan({ nama }) {
 
     useEffect(() => {
         if (typingTimeout) clearTimeout(typingTimeout);
+        setLoadingMengetik(true);
 
         const timeout = setTimeout(() => {
             fetchData(search, 1); // Selalu reset ke page 1 ketika mengetik baru
+            setLoadingMengetik(false);
         }, 500);
 
         setTypingTimeout(timeout);
@@ -165,7 +168,7 @@ function Pelanggan({ nama }) {
         <div id="accordion-arrow-icon" className="" data-accordion="open">
             <>
                 {   
-                    
+                    !LoadingMengetik && 
                     listData.map(data => {
                             
                             const safeId = /^[a-zA-Z0-9]+$/.test(data.ID_CUST) ? data.ID_CUST : generateRandomId(6);
@@ -189,37 +192,47 @@ function Pelanggan({ nama }) {
                                                 </div>
                                             </div>
                                             <div className="flex flex-row gap-2">
-                                                <div className="w-[20%] flex justify-start items-center bg-gray-200 p-1.5 rounded-sm">
+                                                <div className="w-[20%] flex flex-row justify-center items-start bg-gray-200 p-1.5 rounded-sm">
                                                     <h3 className="italic font-bold text-[10px] sm:text-sm  text-gray-900">Top :</h3>
                                                     <h2 className="font-bold text-xs text-gray-900">{data.TEMPO == null ? 0 : data.TEMPO} Hari</h2>
                                                 </div>
-                                                <div className="w-[35%] flex justify-start items-center bg-[#3090FF20] p-1.5 rounded-sm">
+                                                <div className="w-[35%] flex flex-row justify-center items-start bg-[#3090FF20] p-1.5 rounded-sm">
                                                     <h3 className="italic font-bold text-[10px] sm:text-sm text-[#3090FF]">Sisa Plafon :</h3>
                                                     <h2 className="font-extrabold text-xs text-[#3090FF]">{((data.PLAFONT ?? 0) - (data.saldo ?? 0 )).toLocaleString()}</h2>
                                                 </div>
+                                                {
+                                                    data.saldo > 0 ?
+                                                    <button type="button" className="w-[45%] bg-[#FF303320] cursor-pointer justify-between p-1.5 rounded-sm flex gap-3"
+                                                    data-accordion-target={`#accordion-arrow-icon-body-${safeId}`} 
+                                                    aria-expanded="false" 
+                                                    aria-controls={`accordion-arrow-icon-body-${safeId}`}
+                                                    >
+                                                        <div className="p-1.5 rounded-sm">
+                                                            <h3 className="italic font-bold text-xs text-[#FF3033]">Piutang :</h3>
+                                                            <h2 className="font-extrabold text-xs text-[#FF3033]">{(data.saldo ?? 0).toLocaleString()}</h2>
+                                                        </div>
+                                                        <div className="flex justify-center items-center">
+                                                            {
+                                                                data.saldo > 0 ?
+                                                                <div className="p-1.5 pt-2 bg-transparent rounded-full text-gray-600">
+                                                                    <svg data-accordion-icon className="w-3 h-3 rotate-180 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+                                                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5"/>
+                                                                    </svg>
+                                                                </div>
+                                                                :
+                                                                    null
+                                                            }
+                                                        </div>
+                                                    </button>
 
-                                                <button type="button" className="w-[45%] bg-[#FF303320] cursor-pointer justify-between p-1.5 rounded-sm flex gap-3"
-                                                data-accordion-target={`#accordion-arrow-icon-body-${safeId}`} 
-                                                aria-expanded="false" 
-                                                aria-controls={`accordion-arrow-icon-body-${safeId}`}
-                                                >
-                                                    <div className="p-1.5 rounded-sm">
+                                                    :
+
+                                                    <div className="w-[45%] bg-[#FF303320] flex flex-row justify-center items-start p-1.5 rounded-sm gap-3"                                                    >
                                                         <h3 className="italic font-bold text-xs text-[#FF3033]">Piutang :</h3>
                                                         <h2 className="font-extrabold text-xs text-[#FF3033]">{(data.saldo ?? 0).toLocaleString()}</h2>
                                                     </div>
-                                                    <div className="flex justify-center items-center">
-                                                        {
-                                                        data.NotaPiutang.length >= 0 ?
-                                                            <div className="p-1.5 pt-2 bg-transparent rounded-full text-gray-600">
-                                                                <svg data-accordion-icon className="w-3 h-3 rotate-180 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
-                                                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5"/>
-                                                                </svg>
-                                                            </div>
-                                                            :
-                                                                null
-                                                        }
-                                                    </div>
-                                                </button>
+                                                }
+
                                             </div>
                                         </div>
                                     
@@ -227,30 +240,28 @@ function Pelanggan({ nama }) {
                                 </h2>
 
                                 {
-                                    data.NotaPiutang.length >= 0 ? 
-                                        <div id={`accordion-arrow-icon-body-${safeId}`} className="hidden" aria-labelledby={`accordion-arrow-icon-heading-${safeId}`}>
-                                            <div className="p-2 border flex flex-col gap-2 border-t-0 border-gray-200 dark:border-gray-700">
-                                                {
-                                                    data.NotaPiutang.map((detail) => (
-                                                        // <button data-modal-target="static-modal" onClick={() => selectOrder(data.ID_CUST,detail.no_nota)} data-modal-toggle="static-modal" className="w-full flex flex-row p-2 px-4 bg-gray-100 hover:bg-gray-200 rounded-lg">
-                                                        <button  onClick={() => selectOrder(safeId,detail.no_nota)} className="w-full flex flex-row p-2 px-4 bg-gray-100 hover:bg-gray-200 rounded-lg">
-                                                            <div className="w-1/2 flex flex-col items-start">
-                                                                <h3 className="font-extrabold text-gray-800 text-sm">{detail.no_nota}</h3>
-                                                                <h3 className="italic text-xs">{detail.tgl_nota}</h3>
-                                                            </div>
-                                                            <div className="w-1/2 flex flex-col items-end justify-center ">
-                                                                <h3 className="font-bold text-[#FF3033] text-sm" >Rp. {(detail.nilai_nota ?? 0).toLocaleString()}</h3>
-                                                            </div>
-                                                            <div className="w-1/2 flex flex-col items-end justify-center ">
-                                                                <h3 className="font-bold text-[#FF3033] text-sm" >Rp. {(detail.sisa_nota ?? 0).toLocaleString()}</h3>
-                                                            </div>
-                                                        </button>
-                                                    ))
-                                                }
-                                            </div>
+                                    data.saldo > 0 &&
+                                    <div id={`accordion-arrow-icon-body-${safeId}`} className="hidden" aria-labelledby={`accordion-arrow-icon-heading-${safeId}`}>
+                                        <div className="p-2 border flex flex-col gap-2 border-t-0 border-gray-200 dark:border-gray-700">
+                                            {
+                                                data.NotaPiutang.map((detail) => (
+                                                    // <button data-modal-target="static-modal" onClick={() => selectOrder(data.ID_CUST,detail.no_nota)} data-modal-toggle="static-modal" className="w-full flex flex-row p-2 px-4 bg-gray-100 hover:bg-gray-200 rounded-lg">
+                                                    <button  onClick={() => selectOrder(safeId,detail.no_nota)} className="w-full flex flex-row p-2 px-4 bg-gray-100 hover:bg-gray-200 rounded-lg">
+                                                        <div className="w-1/2 flex flex-col items-start">
+                                                            <h3 className="font-extrabold text-gray-800 text-sm">{detail.no_nota}</h3>
+                                                            <h3 className="italic text-xs">{detail.tgl_nota}</h3>
+                                                        </div>
+                                                        <div className="w-1/2 flex flex-col items-end justify-center ">
+                                                            <h3 className="font-bold text-[#FF3033] text-sm" >Rp. {(detail.nilai_nota ?? 0).toLocaleString()}</h3>
+                                                        </div>
+                                                        <div className="w-1/2 flex flex-col items-end justify-center ">
+                                                            <h3 className="font-bold text-[#FF3033] text-sm" >Rp. {(detail.sisa_nota ?? 0).toLocaleString()}</h3>
+                                                        </div>
+                                                    </button>
+                                                ))
+                                            }
                                         </div>
-                                    :
-                                    null
+                                    </div>
                                 }
 
                             </>
