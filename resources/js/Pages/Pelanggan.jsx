@@ -175,7 +175,7 @@ function Pelanggan({ nama }) {
                             return (
                             <>
                                 {
-                                    !LoadingMengetik && 
+                                    !LoadingMengetik && (
                                     <h2 id={`#accordion-arrow-icon-heading-${safeId}`} onClick={() => getInfoOrder(safeId)}>
                                         <div className="flex items-end justify-between text-start w-full font-medium rtl:text-right text-gray-500 border border-gray-200 hover:bg-gray-100">
                                             <div className="flex w-full flex-col gap-2 px-3 py-3">
@@ -240,10 +240,10 @@ function Pelanggan({ nama }) {
                                         
                                         </div>
                                     </h2>
-                                }
+                                )}
 
                                 {
-                                    data.saldo > 0 &&
+                                    data.saldo > 0 && (
                                     <div id={`accordion-arrow-icon-body-${safeId}`} className="hidden" aria-labelledby={`accordion-arrow-icon-heading-${safeId}`}>
                                         <div className="p-2 border flex flex-col gap-2 border-t-0 border-gray-200 dark:border-gray-700">
                                             {
@@ -265,7 +265,7 @@ function Pelanggan({ nama }) {
                                             }
                                         </div>
                                     </div>
-                                }
+                                )}
 
                             </>
                         )}
