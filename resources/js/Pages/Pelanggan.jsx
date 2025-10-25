@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 function Pelanggan({ nama }) {
 
     const fetchData = async (searchValue = search, pageParam = page) => {
-        if (loading || !hasMore) return;
+        if (loading) return;
 
         try {
             setLoading(true);

@@ -15,17 +15,17 @@ class ServeWithNgrok extends Command
         $port = $this->argument('port');
 
         // Jalankan npm run build
-        // $this->info("Building assets with npm run build...");
-        // $buildProcess = new Process(["npm", "run", "build"]);
-        // $buildProcess->setTimeout(null);
-        // $buildProcess->run(function ($type, $buffer) {
-        //     echo $buffer;
-        // });
+        $this->info("Building assets with npm run build...");
+        $buildProcess = new Process(["npm", "run", "build"]);
+        $buildProcess->setTimeout(null);
+        $buildProcess->run(function ($type, $buffer) {
+            echo $buffer;
+        });
 
-        // if (!$buildProcess->isSuccessful()) {
-        //     $this->error("npm run build failed.");
-        //     return;
-        // }
+        if (!$buildProcess->isSuccessful()) {
+            $this->error("npm run build failed.");
+            return;
+        }
 
         // Start Laravel
         $this->info("Starting Laravel server on port {$port}...");
