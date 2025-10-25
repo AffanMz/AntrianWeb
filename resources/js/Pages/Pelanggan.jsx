@@ -8,7 +8,6 @@ function Pelanggan({ nama }) {
 
     const fetchData = async (searchValue = search, pageParam = page) => {
         if (loading) return;
-        if (pageParam > 1) 
         try {
             setLoading(true);
 
@@ -113,9 +112,10 @@ function Pelanggan({ nama }) {
 
     useEffect(() => {
         if (typingTimeout) clearTimeout(typingTimeout);
-
+        setLoadingMengetik(true);
         const timeout = setTimeout(() => {
             fetchData(search, 1); // Selalu reset ke page 1 ketika mengetik baru
+            setLoadingMengetik(false);
         }, 500);
 
         setTypingTimeout(timeout);
