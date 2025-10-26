@@ -92,13 +92,15 @@ function Barang({ nama }) {
     const pilihKategori = (nama, kode) => {
         setSelected(nama);
         setKodeSelected(kode);
-        fetchData(search, kode, selectedStatus);
+        setPage(1);
+        fetchData(search, kode, selectedStatus, 1);
         setOpen(false); // tutup dropdown
     };
 
     const pilihStatus = (nama) => {
         setSelectedStatus(nama);
-        fetchData(search, selectedKode, nama);
+        setPage(1);
+        fetchData(search, selectedKode, nama, 1);
         setOpenStatus(false); // tutup dropdown
     };
 

@@ -14,7 +14,7 @@ function Beranda({ title }) {
     const fetchData = async (pageParam = page) => {
         if (loading) return;
 
-        console.log("/" + awalTanggal + "/" + sampaiTanggal + "/" + pageParam );
+        console.log("/" + tglAwal + "/" + tglAkhir + "/" + pageParam );
 
         try {
             setLoading(true);
