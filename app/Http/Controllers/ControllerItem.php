@@ -223,7 +223,7 @@ class ControllerItem extends Controller
     public function DetilNota(Request $request)
     {
         $data = DB::select("
-                    SELECT kode, nama_brg, qty, sat, harga, disc1, jumlah from 
+                    SELECT kode, nama_brg, qty, sat, harga, disc1, jumlah 
                     FROM TF_GetDetailNota(:param3)", 
                     [
                         'param3' => $request->noNota,
