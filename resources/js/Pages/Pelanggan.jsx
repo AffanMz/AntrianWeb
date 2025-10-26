@@ -50,10 +50,6 @@ function Pelanggan({ nama }) {
         setOrderSelect(selected);
     };
 
-    const toLocalDate = (d) => {
-        return d.toLocaleDateString("en-CA"); // hasil: YYYY-MM-DD sesuai zona user
-    };
-
     const getInfoOrder = async (kodePelanggan) => {
         try {
             const res = await axios.get("/show-data", {
@@ -212,7 +208,7 @@ function Pelanggan({ nama }) {
                                                 </div>
                                                 <div className="w-[35%] flex flex-col justify-center items-start bg-[#3090FF20] p-1.5 rounded-sm">
                                                     <h3 className="italic font-bold text-[10px] sm:text-sm text-[#3090FF]">Sisa Plafon :</h3>
-                                                    <h2 className="font-extrabold text-xs text-[#3090FF]">{((data.PLAFONT ?? 0) - (data.saldo ?? 0 )).toLocaleString()}</h2>
+                                                    <h2 className="font-extrabold text-xs text-[#3090FF]">{Number ((data.PLAFONT ?? 0) - (data.saldo ?? 0 )).toLocaleString()}</h2>
                                                 </div>
                                                 {
                                                     data.saldo > 0 ?
@@ -223,11 +219,11 @@ function Pelanggan({ nama }) {
                                                     >
                                                         <div className="p-1.5 rounded-sm">
                                                             <h3 className="italic font-bold text-xs text-[#FF3033]">Piutang :</h3>
-                                                            <h2 className="font-extrabold text-xs text-[#FF3033]">{(data.saldo ?? 0).toLocaleString()}</h2>
+                                                            <h2 className="font-extrabold text-xs text-[#FF3033]">{Number (data.saldo ?? 0).toLocaleString()}</h2>
                                                         </div>
                                                         <div className="flex justify-center items-center">
                                                             {
-                                                                data.saldo > 0 ?
+                                                                Number(data.saldo) > 0 ?
                                                                 <div className="p-1.5 pt-2 bg-transparent rounded-full text-gray-600">
                                                                     <svg data-accordion-icon className="w-3 h-3 rotate-180 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
                                                                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5"/>
@@ -241,9 +237,9 @@ function Pelanggan({ nama }) {
 
                                                     :
 
-                                                    <div className="w-[45%] bg-[#FF303320] flex flex-col justify-center items-start p-1.5 rounded-sm gap-3"                                                    >
+                                                    <div className="w-[45%] bg-[#FF303320] flex flex-col justify-center items-start p-1.5 rounded-sm gap-3">
                                                         <h3 className="italic font-bold text-xs text-[#FF3033]">Piutang :</h3>
-                                                        <h2 className="font-extrabold text-xs text-[#FF3033]">{(data.saldo ?? 0).toLocaleString()}</h2>
+                                                        <h2 className="font-extrabold text-xs text-[#FF3033]">{Number(data.saldo ?? 0).toLocaleString()}</h2>
                                                     </div>
                                                 }
 
@@ -254,7 +250,7 @@ function Pelanggan({ nama }) {
                                 </h2>
 
                                 {
-                                    data.saldo > 0 ?
+                                    Number (data.saldo) > 0 ?
                                         <div id={`accordion-arrow-icon-body-${safeId}`} className="hidden" aria-labelledby={`accordion-arrow-icon-heading-${safeId}`}>
                                             <div className="p-2 border flex flex-col gap-2 border-t-0 border-gray-200 dark:border-gray-700">
                                                 {
@@ -263,13 +259,13 @@ function Pelanggan({ nama }) {
                                                         <button  onClick={() => selectOrder(safeId,detail.no_nota)} className="w-full flex flex-row p-2 px-4 bg-gray-100 hover:bg-gray-200 rounded-lg">
                                                             <div className="w-1/3 flex flex-col items-start">
                                                                 <h3 className="font-extrabold text-gray-800 text-sm">{detail.no_nota}</h3>
-                                                                <h3 className="italic text-xs">{new Date(detail.tgl_nota).toLocaleDateString("id-ID")}</h3>
+                                                                <h3 className="italic text-xs">{new Date (detail.tgl_nota).toLocaleDateString("id-ID")}</h3>
                                                             </div>
                                                             <div className="w-1/3 flex flex-col items-end justify-center ">
-                                                                <h3 className="font-bold text-gray-800 text-sm" >Rp. {Number(detail.nilai_nota ?? 0).toLocaleString()}</h3>
+                                                                <h3 className="font-bold text-gray-800 text-sm" >Rp. {Number (detail.nilai_nota).toLocaleString()}</h3>
                                                             </div>
                                                             <div className="w-1/3 flex flex-col items-end justify-center ">
-                                                                <h3 className="font-bold text-[#FF3033] text-sm" >Rp. {Number(detail.sisa_nota ?? 0).toLocaleString()}</h3>
+                                                                <h3 className="font-bold text-[#FF3033] text-sm" >Rp. {Number (detail.sisa_nota).toLocaleString()}</h3>
                                                             </div>
                                                         </button>
                                                     ))

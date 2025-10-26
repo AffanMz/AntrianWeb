@@ -115,6 +115,15 @@ function Beranda({ title }) {
         
     }, [tglAwal, tglAkhir, selected]);
 
+    const generateRandomId = (length = 6) => {
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        let result = '';
+        for (let i = 0; i < length; i++) {
+            result += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return result;
+    };
+
     useEffect(() => {
         if (orders.length > 0) {
             initFlowbite();
@@ -265,19 +274,6 @@ function Beranda({ title }) {
                         )}
                     )
                 }
-
-                <div className="text-center mt-4 mb-5">
-                    {loading && <p>🔄 Memuat data...</p>}
-                    {!loading && hasMore && (
-                        <button
-                        className="px-4 py-2 bg-blue-500 text-white rounded"
-                        onClick={() => fetchData()}
-                        >
-                        Load Data Lagi
-                        </button>
-                    )}
-                    {!hasMore && <p className="text-gray-500">📜 Data sudah habis</p>}
-                </div>
             </div>
         </div>
 
