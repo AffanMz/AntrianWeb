@@ -6,23 +6,41 @@ import { useEffect, useRef, useState } from "react";
 
 function Barang({ nama }) {
 
-    const fetchData = async (value = search, kategoriKey = selectedKode , statusKey = selectedStatus) => {
+    const fetchData = async (value = search, kategoriKey = selectedKode , statusKey = selectedStatus, pageParam = page) => {
+        if (loading) return;
         try {
-            console.log(search + "/" + kategoriKey + "/" + statusKey); 
+            setLoading(true);
+
             const res = await axios.get("/master-barang", {
                 params: 
                 { 
                     search: value,
                     kategori: kategoriKey,
                     status: statusKey,
+                    page: pageParam,
+                    limit: 50,
                 }
             });
             
-            setBarang(res.data);
-        } 
-        catch (err) {
+            const newData = res.data.data || [];
+            const isLastPage = res.data.current_page >= res.data.last_page;
+
+            if (pageParam === 1) {
+                setBarang(newData);
+            } else {
+                setBarang((prev) => [...prev, ...newData]);
+            }
+
+            setHasMore(!isLastPage);
+            setPage(pageParam + 1);
+
+        } catch (err) {
             console.error("Gagal load data:", err);
+        } finally {
+            setLoading(false);
         }
+
+
     };
 
      const fetchKategori = async () => {
@@ -99,6 +117,11 @@ function Barang({ nama }) {
     const [selectedKode, setKodeSelected] = useState("Semua Kategori");
     
 
+    const [page, setPage] = useState(1);
+    const [hasMore, setHasMore] = useState(true);
+    const [LoadingMengetik, setLoadingMengetik] = useState(false);
+    const [loading, setLoading] = useState(false);
+
     // 1. Ambil data hanya sekali saat mount
     useEffect(() => {
         fetchData("");
@@ -131,6 +154,18 @@ function Barang({ nama }) {
     }, [listData]); // cuma jalan kalau listData berubah
 
 
+    useEffect(() => {
+            if (typingTimeout) clearTimeout(typingTimeout);
+            setLoadingMengetik(true);
+            const timeout = setTimeout(() => {
+                fetchData(search, 1); // Selalu reset ke page 1 ketika mengetik baru
+                setLoadingMengetik(false);
+            }, 500);
+    
+            setTypingTimeout(timeout);
+    
+            return () => clearTimeout(timeout);
+        }, [search]);
 
     
 
@@ -274,7 +309,7 @@ function Barang({ nama }) {
 
 
         <div id="accordion-arrow-icon" className="" data-accordion="open">
-        {
+            {
             listData.map((data) => (
                 <>
                     {
@@ -308,6 +343,19 @@ function Barang({ nama }) {
                 </>
                 ))
             }
+
+            <div className="text-center mt-4 mb-5">
+                {loading && <p>🔄 Memuat data...</p>}
+                {!loading && hasMore && (
+                    <button
+                    className="px-4 py-2 bg-blue-500 text-white rounded"
+                    onClick={() => fetchData()}
+                    >
+                    Load Data Lagi
+                    </button>
+                )}
+                {!hasMore && <p className="text-gray-500">📜 Data sudah habis</p>}
+            </div>
 
         </div>
     </>

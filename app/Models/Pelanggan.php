@@ -13,12 +13,13 @@ class Pelanggan extends Model
     protected $primaryKey = 'ID_CUST';
     public $incrementing = false;
     protected $keyType = 'string';
+
     protected $visible = [
-        'ID_CUST', 'NM_CUST', 'ALAMAT1', 'ALAMAT2', 'KOTA', 'TELP', 'EMAIL', 'saldo', 'NotaPiutang', 'TEMPO', 'PLAFONT' 
+        'ID_CUST', 'NM_CUST', 'ALAMAT1', 'ALAMAT2', 'KOTA', 'TELP', 'EMAIL', 'saldo', 'NotaPiutang', 'TEMPO', 'PLAFON' 
     ];
 
     protected $fillable = [
-        'ID_CUST','NM_CUST','ALAMAT1','ALAMAT2','KOTA','TELP','EMAIL', 'saldo', 'NotaPiutang', 'TEMPO', 'PLAFONT'
+        'ID_CUST','NM_CUST','ALAMAT1','ALAMAT2','KOTA','TELP','EMAIL', 'saldo', 'NotaPiutang', 'TEMPO', 'PLAFON'
     ];
 
     protected $appends = ['NotaPiutang'];

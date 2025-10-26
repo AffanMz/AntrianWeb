@@ -202,11 +202,11 @@ function Pelanggan({ nama }) {
                                                 </div>
                                             </div>
                                             <div className="flex flex-row gap-2">
-                                                <div className="w-[20%] flex flex-row justify-center items-start bg-gray-200 p-1.5 rounded-sm">
+                                                <div className="w-[20%] flex flex-col justify-center items-start bg-gray-200 p-1.5 rounded-sm">
                                                     <h3 className="italic font-bold text-[10px] sm:text-sm  text-gray-900">Top :</h3>
                                                     <h2 className="font-bold text-xs text-gray-900">{data.TEMPO == null ? 0 : data.TEMPO} Hari</h2>
                                                 </div>
-                                                <div className="w-[35%] flex flex-row justify-center items-start bg-[#3090FF20] p-1.5 rounded-sm">
+                                                <div className="w-[35%] flex flex-col justify-center items-start bg-[#3090FF20] p-1.5 rounded-sm">
                                                     <h3 className="italic font-bold text-[10px] sm:text-sm text-[#3090FF]">Sisa Plafon :</h3>
                                                     <h2 className="font-extrabold text-xs text-[#3090FF]">{((data.PLAFONT ?? 0) - (data.saldo ?? 0 )).toLocaleString()}</h2>
                                                 </div>
@@ -237,7 +237,7 @@ function Pelanggan({ nama }) {
 
                                                     :
 
-                                                    <div className="w-[45%] bg-[#FF303320] flex flex-row justify-center items-start p-1.5 rounded-sm gap-3"                                                    >
+                                                    <div className="w-[45%] bg-[#FF303320] flex flex-col justify-center items-start p-1.5 rounded-sm gap-3"                                                    >
                                                         <h3 className="italic font-bold text-xs text-[#FF3033]">Piutang :</h3>
                                                         <h2 className="font-extrabold text-xs text-[#FF3033]">{(data.saldo ?? 0).toLocaleString()}</h2>
                                                     </div>

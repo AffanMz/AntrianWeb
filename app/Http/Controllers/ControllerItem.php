@@ -9,6 +9,7 @@ use App\Models\OrderHeader;
 use Illuminate\Http\Request;
 use App\Models\KategoriBarang;
 use App\Models\Sales;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
@@ -121,7 +122,20 @@ class ControllerItem extends Controller
         $search = $request->input('search');
         $status = $request->input('status');
         $kategori = $request->input('kategori');
+        $limit = $request->input('limit', 50);
         $query = Barang::query();
+
+
+        if (!empty($search)) {
+            $columns = ['ID_CUST', 'NM_CUST'];
+
+            $query->where(function ($q) use ($search, $columns) {
+                foreach ($columns as $col) {
+                    $q->orWhere($col, 'LIKE', "%{$search}%");
+                }
+            });
+        }
+
 
         if (!empty($search)) {
             $columns = ['no_stock', 'nm_stock'];
@@ -148,7 +162,7 @@ class ControllerItem extends Controller
             }
         }
 
-        $barang = $query->get();
+        $barang = $query->paginate($limit);
 
         return response()->json($barang);
     }
@@ -194,24 +208,28 @@ class ControllerItem extends Controller
     public function IncomeNota(Request $request)
     {
         $sales = auth("sales")->user();
-        $data = DB::select("
-                    SELECT id_sales, nm_sales, no_nota, tgl_nota, trx, id_cust, nm_cust, alamat, kota, totdpp, totppn, total
-                    FROM TF_NotaOmsetSales(:param3, :tglAwal, :tglAkhir)", 
-                    [
-                        'param3' => $sales->ID_SALES,
-                        'tglAwal' => Carbon::parse($request->awalTanggal)->format('Y.m.d'),
-                        'tglAkhir' => Carbon::parse($request->sampaiTanggal)->format('Y.m.d'),
-                    ]
-                );
+        $data = DB::query();
+        $data->select("
+            SELECT id_sales, nm_sales, no_nota, tgl_nota, trx, id_cust, nm_cust, alamat, kota, totdpp, totppn, total, 
+                NULL AS ListItem
+            FROM TF_NotaOmsetSales(:param3, :tglAwal, :tglAkhir)",
+            [
+                'param3' => $sales->ID_SALES,
+                'tglAwal' => Carbon::parse($request->awalTanggal)->format('Y.m.d'),
+                'tglAkhir' => Carbon::parse($request->sampaiTanggal)->format('Y.m.d'),
+            ]
+        );
 
-        return response()->json($data);
+        $nota = $data->paginate(50);
+
+        return response()->json($nota);
     }
 
     public function DetilNota(Request $request)
     {
         $data = DB::select("
                     SELECT kode, nama_brg, qty, sat, harga, disc1, jumlah from 
-                    FROM TF_GetDetailNota(:param3, :tglAwal, :tglAkhir)", 
+                    FROM TF_GetDetailNota(:param3)", 
                     [
                         'param3' => $request->noNota,
                     ]
