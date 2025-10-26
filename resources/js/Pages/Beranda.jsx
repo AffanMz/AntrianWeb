@@ -9,14 +9,17 @@ const sections = [
 ];
 
     
-function Beranda({ title, dataSales }) {
+function Beranda({ title }) {
     
     const fetchData = async (pageParam = page) => {
         if (loading) return;
-        
+
+        console.log("/" + awalTanggal + "/" + sampaiTanggal + "/" + pageParam );
+
         try {
+            setLoading(true);
         const res = await axios.get("/show-income", {
-            params: { tgl_awal: tglAwal, tgl_akhir: tglAkhir, page: pageParam}
+            params: { awalTanggal: tglAwal, sampaiTanggal: tglAkhir, page: pageParam}
         });
 
         const newData = res.data.data || [];
@@ -33,6 +36,8 @@ function Beranda({ title, dataSales }) {
 
         } catch (err) {
         console.error("Gagal load data:", err);
+        } finally {
+            setLoading(false);
         }
     };
 

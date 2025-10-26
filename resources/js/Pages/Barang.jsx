@@ -8,6 +8,7 @@ function Barang({ nama }) {
 
     const fetchData = async (value = search, kategoriKey = selectedKode , statusKey = selectedStatus, pageParam = page) => {
         if (loading) return;
+        console.log("/" + value + "/" + kategoriKey + "/" + statusKey + "/" + pageParam );
         try {
             setLoading(true);
 
