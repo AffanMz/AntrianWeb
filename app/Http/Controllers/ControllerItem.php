@@ -175,6 +175,51 @@ class ControllerItem extends Controller
         return response()->json($data);
     }
 
+    public function SalesRekap(Request $request)
+    {
+        $sales = auth("sales")->user();
+        $data = DB::select("
+                    SELECT id_sales, nm_sales, jual, retur, total 
+                    FROM TF_RekapOmsetSales(:param3, :tglAwal, :tglAkhir)", 
+                    [
+                        'param3' => $sales->ID_SALES,
+                        'tglAwal' => Carbon::parse($request->awalTanggal)->format('Y.m.d'),
+                        'tglAkhir' => Carbon::parse($request->sampaiTanggal)->format('Y.m.d'),
+                    ]
+                );
+
+        return response()->json($data);
+    }
+
+    public function IncomeNota(Request $request)
+    {
+        $sales = auth("sales")->user();
+        $data = DB::select("
+                    SELECT id_sales, nm_sales, no_nota, tgl_nota, trx, id_cust, nm_cust, alamat, kota, totdpp, totppn, total
+                    FROM TF_NotaOmsetSales(:param3, :tglAwal, :tglAkhir)", 
+                    [
+                        'param3' => $sales->ID_SALES,
+                        'tglAwal' => Carbon::parse($request->awalTanggal)->format('Y.m.d'),
+                        'tglAkhir' => Carbon::parse($request->sampaiTanggal)->format('Y.m.d'),
+                    ]
+                );
+
+        return response()->json($data);
+    }
+
+    public function DetilNota(Request $request)
+    {
+        $data = DB::select("
+                    SELECT kode, nama_brg, qty, sat, harga, disc1, jumlah from 
+                    FROM TF_GetDetailNota(:param3, :tglAwal, :tglAkhir)", 
+                    [
+                        'param3' => $request->noNota,
+                    ]
+                );
+
+        return response()->json($data);
+    }
+
 
     public function insertSalesOrder(Request $request)
     {
