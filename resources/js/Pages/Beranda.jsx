@@ -12,32 +12,20 @@ const sections = [
 function Beranda({ title }) {
     
     const fetchData = async (pageParam = page) => {
-        if (loading) return;
-
         console.log("/" + tglAwal + "/" + tglAkhir + "/" + pageParam );
 
         try {
-            setLoading(true);
-        const res = await axios.get("/show-income", {
-            params: { awalTanggal: tglAwal, sampaiTanggal: tglAkhir, page: pageParam}
-        });
+            
+            const res = await axios.get("/show-income", {
+                params: { awalTanggal: tglAwal, sampaiTanggal: tglAkhir}
+            });
 
-        const newData = res.data.data || [];
-        const isLastPage = res.data.current_page >= res.data.last_page;
-
-        if (pageParam === 1) {
+            const newData = res.data;
             setOrders(newData);
-        } else {
-            setOrders((prev) => [...prev, ...newData]);
-        }
 
-        setHasMore(!isLastPage);
-        setPage(pageParam + 1);
-
-        } catch (err) {
-        console.error("Gagal load data:", err);
-        } finally {
-            setLoading(false);
+        } 
+        catch (err) {
+            console.error("Gagal load data:", err);
         }
     };
 
