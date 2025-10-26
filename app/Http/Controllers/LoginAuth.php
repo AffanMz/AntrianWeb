@@ -22,7 +22,7 @@ class LoginAuth extends Controller
             
             Auth::guard('sales')->login($data);
             
-            return redirect()->intended('/barang');
+            return redirect()->intended('/beranda');
         }
         
         return back()->withErrors([
