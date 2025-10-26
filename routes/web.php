@@ -17,13 +17,13 @@ Route::get('/', function () {
 Route::post('/login', [LoginAuth::class, 'login'])->name('login.attempt');
 Route::post('/logout', [LoginAuth::class, 'logout'])->name('logout');
 
-Route::get('/show-salesrekap', [ControllerItem::class, 'SalesRekap'])->name('salesRekap-data.get');
-Route::get('/show-income', [ControllerItem::class, 'IncomeNota'])->name('show-income.get');
-Route::get('/show-detilnota', [ControllerItem::class, 'DetilNota'])->name('show-data.get');
 
 Route::middleware('auth:sales')->group(function () {
     
     
+    Route::get('/show-salesrekap', [ControllerItem::class, 'SalesRekap'])->name('salesRekap-data.get');
+    Route::get('/show-income', [ControllerItem::class, 'IncomeNota'])->name('show-income.get');
+    Route::get('/show-detilnota', [ControllerItem::class, 'DetilNota'])->name('show-data.get');
     Route::get('/show-data', [ControllerItem::class, 'getSisaPiutang'])->name('show-data.get');
     Route::get('/customers', [ControllerItem::class, 'getPelanggan'])->name('customer.get');
     Route::get('/get-kategori', [ControllerItem::class, 'getKategori'])->name('kategori.get');
