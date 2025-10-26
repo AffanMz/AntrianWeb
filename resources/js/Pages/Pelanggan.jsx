@@ -208,7 +208,7 @@ function Pelanggan({ nama }) {
                                                 </div>
                                                 <div className="w-[35%] flex flex-col justify-center items-start bg-[#3090FF20] p-1.5 rounded-sm">
                                                     <h3 className="italic font-bold text-[10px] sm:text-sm text-[#3090FF]">Sisa Plafon :</h3>
-                                                    <h2 className="font-extrabold text-xs text-[#3090FF]">{Number ((data.PLAFONT ?? 0) - (data.saldo ?? 0 )).toLocaleString()}</h2>
+                                                    <h2 className="font-extrabold text-xs text-[#3090FF]">{Number (Number(data.PLAFONT) - Number(data.saldo)).toLocaleString()}</h2>
                                                 </div>
                                                 {
                                                     data.saldo > 0 ?
@@ -219,7 +219,7 @@ function Pelanggan({ nama }) {
                                                     >
                                                         <div className="p-1.5 rounded-sm">
                                                             <h3 className="italic font-bold text-xs text-[#FF3033]">Piutang :</h3>
-                                                            <h2 className="font-extrabold text-xs text-[#FF3033]">{Number (data.saldo ?? 0).toLocaleString()}</h2>
+                                                            <h2 className="font-extrabold text-xs text-[#FF3033]">{Number (data.saldo).toLocaleString()}</h2>
                                                         </div>
                                                         <div className="flex justify-center items-center">
                                                             {
@@ -239,7 +239,7 @@ function Pelanggan({ nama }) {
 
                                                     <div className="w-[45%] bg-[#FF303320] flex flex-col justify-center items-start p-1.5 rounded-sm gap-3">
                                                         <h3 className="italic font-bold text-xs text-[#FF3033]">Piutang :</h3>
-                                                        <h2 className="font-extrabold text-xs text-[#FF3033]">{Number(data.saldo ?? 0).toLocaleString()}</h2>
+                                                        <h2 className="font-extrabold text-xs text-[#FF3033]">{Number(data.saldo).toLocaleString()}</h2>
                                                     </div>
                                                 }
 
