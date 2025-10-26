@@ -208,7 +208,7 @@ class ControllerItem extends Controller
     {
         $sales = auth("sales")->user();
         $data = DB::select("
-            SELECT id_sales, nm_sales, no_nota, tgl_nota, trx, id_cust, nm_cust, alamat, kota, totdpp, totppn, total, 
+            SELECT id_sales, nm_sales, no_nota, tgl_nota, trx, id_cust, nm_cust, alamat, kota, totdpp, totppn, total 
             FROM TF_NotaOmsetSales(:param3, :tglAwal, :tglAkhir)",
             [
                 'param3' => $sales->ID_SALES,
