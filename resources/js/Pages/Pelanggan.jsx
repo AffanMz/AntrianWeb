@@ -50,6 +50,10 @@ function Pelanggan({ nama }) {
         setOrderSelect(selected);
     };
 
+    const toLocalDate = (d) => {
+        return d.toLocaleDateString("en-CA"); // hasil: YYYY-MM-DD sesuai zona user
+    };
+
     const getInfoOrder = async (kodePelanggan) => {
         try {
             const res = await axios.get("/show-data", {
@@ -212,7 +216,7 @@ function Pelanggan({ nama }) {
                                                 </div>
                                                 {
                                                     data.saldo > 0 ?
-                                                    <button type="button" className="w-[45%] bg-[#FF303320] cursor-pointer justify-between p-1.5 rounded-sm flex gap-3"
+                                                    <button type="button" style="background-color:#FF303320 !important" className="w-[45%] bg-[#FF303320] cursor-pointer justify-between p-1.5 rounded-sm flex gap-3"
                                                     data-accordion-target={`#accordion-arrow-icon-body-${safeId}`} 
                                                     aria-expanded="false" 
                                                     aria-controls={`accordion-arrow-icon-body-${safeId}`}
@@ -257,15 +261,15 @@ function Pelanggan({ nama }) {
                                                     data.NotaPiutang.map((detail) => (
                                                         // <button data-modal-target="static-modal" onClick={() => selectOrder(data.ID_CUST,detail.no_nota)} data-modal-toggle="static-modal" className="w-full flex flex-row p-2 px-4 bg-gray-100 hover:bg-gray-200 rounded-lg">
                                                         <button  onClick={() => selectOrder(safeId,detail.no_nota)} className="w-full flex flex-row p-2 px-4 bg-gray-100 hover:bg-gray-200 rounded-lg">
-                                                            <div className="w-1/2 flex flex-col items-start">
+                                                            <div className="w-1/3 flex flex-col items-start">
                                                                 <h3 className="font-extrabold text-gray-800 text-sm">{detail.no_nota}</h3>
-                                                                <h3 className="italic text-xs">{detail.tgl_nota}</h3>
+                                                                <h3 className="italic text-xs">{new Date(detail.tgl_nota).toLocaleDateString("id-ID")}</h3>
                                                             </div>
-                                                            <div className="w-1/2 flex flex-col items-end justify-center ">
-                                                                <h3 className="font-bold text-[#FF3033] text-sm" >Rp. {(detail.nilai_nota ?? 0).toLocaleString()}</h3>
+                                                            <div className="w-1/3 flex flex-col items-end justify-center ">
+                                                                <h3 className="font-bold text-gray-800 text-sm" >Rp. {Number(detail.nilai_nota ?? 0).toLocaleString()}</h3>
                                                             </div>
-                                                            <div className="w-1/2 flex flex-col items-end justify-center ">
-                                                                <h3 className="font-bold text-[#FF3033] text-sm" >Rp. {(detail.sisa_nota ?? 0).toLocaleString()}</h3>
+                                                            <div className="w-1/3 flex flex-col items-end justify-center ">
+                                                                <h3 className="font-bold text-[#FF3033] text-sm" >Rp. {Number(detail.sisa_nota ?? 0).toLocaleString()}</h3>
                                                             </div>
                                                         </button>
                                                     ))

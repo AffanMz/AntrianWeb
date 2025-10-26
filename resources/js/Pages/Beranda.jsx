@@ -163,15 +163,15 @@ function Beranda({ title }) {
             <div className="flex w-full flex-row gap-3 border-t-2 border-t-gray-400 px-3 py-4 mt-1 bg-gray-100">
                 <div className="w-1/3">
                     <h3 className="italic font-bold text-sm">Jual :</h3>
-                    <h2 className="font-bold text-sm">Rp. {salesRekap[0]?.jual.toLocaleString()}</h2>
+                    <h2 className="font-bold text-xs">Rp. {Number(salesRekap[0]?.jual).toLocaleString()}</h2>
                 </div>
                 <div className="w-1/3">
                     <h3 className="italic font-bold text-sm">Retur :</h3>
-                    <h2 className="font-bold text-sm">Rp. {salesRekap[0]?.retur.toLocaleString()}</h2>
+                    <h2 className="font-bold text-xs">Rp. {Number(salesRekap[0]?.retur).toLocaleString()}</h2>
                 </div>
                 <div className="w-1/3">
                     <h3 className="italic font-bold text-sm text-[#3090FF]">Total Rp:</h3>
-                    <h2 className="font-bold text-sm text-[#3090FF]">Rp. {salesRekap[0]?.total.toLocaleString()}</h2>
+                    <h2 className="font-bold text-xs text-[#3090FF]">Rp. {Number(salesRekap[0]?.total).toLocaleString()}</h2>
                     </div>
             </div>       
 
@@ -183,15 +183,15 @@ function Beranda({ title }) {
                             <>
                                 <h2 id={`accordion-arrow-icon-heading-${safeId}`}>
                                     <button type="button" className="flex items-end justify-between text-start w-full font-medium rtl:text-right text-gray-500 border border-gray-200 hover:bg-gray-100" data-accordion-target={`#accordion-arrow-icon-body-${safeId}`} aria-expanded="false" aria-controls={`accordion-arrow-icon-body-${safeId}`}>
-                                        <div className="flex w-full flex-col gap-2 px-3 py-3">
+                                        <div className="flex w-full flex-col gap-2 px-3 py-2">
                                             <div className="w-full">
                                                 <h3 className="italic font-bold text-sm text-[#3090FF]">
                                                     {data.no_nota} 
                                                     <span className="ms-3">
-                                                        {data.tgl_nota}
+                                                        {new Date(data.tgl_nota).toLocaleDateString("id-ID")}
                                                     </span>
                                                 </h3>
-                                                <h3 className="font-bold text-base text-gray-900 -mt-1.5">{data.nm_cust} - {data.id_cust}</h3>
+                                                <h3 className="font-bold text-base text-gray-900 -mt-0.5">{data.nm_cust} - {data.id_cust}</h3>
                                             </div>
 
                                             <div className="flex flex-row bg-[#1AC94E] p-2 rounded-sm" >
@@ -205,15 +205,15 @@ function Beranda({ title }) {
                                             <div className="flex flex-row gap-2 bg-blue-100 rounded-sm p-2">
                                                 <div className="w-[35%] text-gray-600">
                                                     <h3 className="italic font-bold text-xs">DPP :</h3>
-                                                    <h2 className="font-bold text-xs">{data.totdpp.toLocaleString()}</h2>
+                                                    <h2 className="font-bold text-xs">{Number (data.totdpp).toLocaleString()}</h2>
                                                 </div>
                                                 <div className="w-[35%] text-gray-600">
                                                     <h3 className="italic font-bold text-xs">PPN :</h3>
-                                                    <h2 className="font-bold text-xs">{data.totppn.toLocaleString()}</h2>
+                                                    <h2 className="font-bold text-xs">{Number (data.totppn).toLocaleString()}</h2>
                                                 </div>
                                                 <div className="w-[35%]">
                                                     <h3 className="italic font-bold text-xs text-[#3090FF]">Total Rp:</h3>
-                                                    <h2 className="font-bold text-xs text-[#3090FF]">{data.total.toLocaleString()}</h2>
+                                                    <h2 className="font-bold text-xs text-[#3090FF]">{Number (data.total).toLocaleString()}</h2>
                                                 </div>
                                                 <div className="w-[10%] flex justify-center items-center">
                                                     {/* {
