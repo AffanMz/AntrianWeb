@@ -44,6 +44,22 @@ function Beranda({ title }) {
         }
     };
 
+    const fetchDetilNota = async (no_nota) => {
+        try {
+        const selectedCus = orders.find((item) => item.no_nota === no_nota);
+        const res = await axios.get("/show-detilnota", {
+            params: { noNota : no_nota}
+        });
+
+        setSelectNota(selectedCus);
+        setDetilNota(res.data);
+
+        } catch (err) {
+
+        console.error("Gagal load data:", err);
+        }
+    };
+
     const toggleDropdown = () => {
         if (!open) {
         fetchKategori(); // ambil data hanya saat dibuka
@@ -69,8 +85,11 @@ function Beranda({ title }) {
     // };
 
     const [open, setOpen] = useState(false);
+    const [displayView, setdisplayView] = useState(true);
     const [kategori, setKategori] = useState([]);
     const [salesRekap, setsalesRekap] = useState([]);
+    const [detilNota, setDetilNota] = useState([]);
+    const [selectNota, setSelectNota] = useState([]);
     const [selected, setSelected] = useState("Semua Kategori");
     const [selectedKode, setKodeSelected] = useState("");
     const dropdownRef = useRef(null);
@@ -187,11 +206,11 @@ function Beranda({ title }) {
             <div id="accordion-arrow-icon" className="" data-accordion="open">
                 {
                     orders.map(data => {
-                        const safeId = /^[a-zA-Z0-9]+$/.test(data.ID_CUST) ? data.ID_CUST : generateRandomId(6);                            
+                        const safeId = /^[a-zA-Z0-9]+$/.test(data.no_nota) ? data.no_nota : generateRandomId(6);                            
                         return (
                             <>
-                                <h2 id={`accordion-arrow-icon-heading-${safeId}`}>
-                                    <button type="button" className="flex items-end justify-between text-start w-full font-medium rtl:text-right text-gray-500 border border-gray-200 hover:bg-gray-100" data-accordion-target={`#accordion-arrow-icon-body-${safeId}`} aria-expanded="false" aria-controls={`accordion-arrow-icon-body-${safeId}`}>
+                                <div id={`accordion-arrow-icon-heading-${safeId}`}>
+                                    <div className="flex items-end justify-between text-start w-full font-medium rtl:text-right text-gray-500 border border-gray-200 hover:bg-gray-100">
                                         <div className="flex w-full flex-col gap-2 px-3 py-2">
                                             <div className="w-full">
                                                 <h3 className="italic font-bold text-sm text-[#3090FF]">
@@ -211,6 +230,7 @@ function Beranda({ title }) {
                                                     <h3 className="font-bold text-xs text-white">{data.alamat}</h3>
                                                 </div>
                                             </div>
+
                                             <div className="flex flex-row gap-2 bg-blue-100 rounded-sm p-2">
                                                 <div className="w-[35%] text-gray-600">
                                                     <h3 className="italic font-bold text-xs">DPP :</h3>
@@ -237,39 +257,16 @@ function Beranda({ title }) {
                                                     } */}
                                                 </div>
                                             </div>
-                                        </div>
-                                    </button>
-                                </h2>
 
-                                {/* {
-                                    data.details.length >= 1 ? 
-                                        <div id={`accordion-arrow-icon-body-${data.no_nota}`} className="hidden" aria-labelledby={`accordion-arrow-icon-heading-${data.no_nota}`}>
-                                            <div className="p-2 px-3 border flex flex-col gap-2 border-t-0 border-gray-200 dark:border-gray-700">
-                                                {
-                                                    data.details.map((detail) => (
-                                                        <div className="flex flex-row  border-s-[#3090FF] border-s-2 px-2 py-1.5 bg-[#3090FF20]" >
-                                                            <div className="w-[80%] flex flex-col items-start ps-1 gap-1">
-                                                                <h3 className="font-bold italic text-sm text-gray-600">{detail.barang.nama_barang}</h3>
-                                                                <div className="w-full flex flex-row">
-                                                                    <h3 className="italic text-xs w-2/12">{detail.jumlah.toLocaleString()}</h3>
-                                                                    <h3 className="italic text-xs w-2/12">X</h3>
-                                                                    <h3 className="italic text-xs w-8/12">{detail.harga.toLocaleString()}</h3>
-                                                                </div>
-                                                            </div>
-                                                            <div className="w-1/2 flex flex-col items-end justify-center ">
-                                                                <h3 className="font-bold text-[#3090FF] text-sm" >Rp. {detail.total.toLocaleString()}</h3>
-                                                            </div>
-                                                        </div>
-                                                    ))
-                                                }
+                                            <div className="w-100 h-auto" onClick={() => fetchDetilNota(data.no_nota)}>
+                                                <button type="button" data-modal-target="static-modal" data-modal-toggle="static-modal"
+                                                className="flex w-full cursor-pointer hover:bg-purple-300 flex-row items-center justify-center bg-purple-200 rounded-sm p-2 font-bold text-sm">
+                                                    Tampil Detil
+                                                </button>
                                             </div>
                                         </div>
-
-                                        :
-
-                                        null
-                                } */}
-
+                                    </div>
+                                </div>
                             </>
                         )}
                     )
@@ -335,7 +332,87 @@ function Beranda({ title }) {
             </ul>
             <a href="#" className="flex items-center p-3 text-sm font-medium text-red-600 border-t border-gray-200 rounded-b-lg bg-gray-50 dark:border-gray-600 hover:bg-gray-100 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-red-500 hover:underline"></a>
         </div>
+        
 
+        <div id="static-modal" data-modal-backdrop="static" tabindex="-1" aria-hidden="true" className="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-[80] justify-center items-center w-full md:inset-0 h-full bg-[#59595995]">
+            <div className="relative p-0 w-full md:w-[30rem] lg:w-[32rem] lg:py-10 md:py-5 h-full max-h-screen">
+                <div className="relative h-full bg-white flex flex-col shadow-sm">
+                    { displayView &&
+                        <>
+                            <div className="flex gap-4 items-center justify-start p-4 md:p-5 border-b rounded-t bg-green-500 border-gray-200">
+                                <svg xmlns="http://www.w3.org/2000/svg" className="text-xl w-[25px] h-[25px] text-white" viewBox="0 -960 960 960" fill="currentColor">
+                                    <path d="m424-296 282-282-56-56-226 226-114-114-56 56 170 170Zm56 216q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/>
+                                </svg>
+                                <h3 className="text-xl font-bold text-white">
+                                    {selectNota.no_order}
+                                </h3>
+                            </div>
+                        </>
+                    }
+
+                    <div className="space-y-1 h-full overflow-y-auto relative flex flex-col">
+                         <div className="w-full py-2 h-full overflow-y-auto">
+                            {
+                                detilNota.map((detail) => (
+                                    <div className="flex flex-row px-5 h-fit bg-white py-2 border-b-2 border-gray-300 items-center  hover:bg-gray-100 justify-between" >
+                                        <div className="w-full flex flex-col items-start justify-center gap-0.5">
+                                            <h3 className="font-bold italic text-base text-gray-600">
+                                                {detail.nama_brg} - {detail.kode}
+                                            </h3>
+                                            <div className="flex flex-row w-full gap-2">
+                                                <h3 className="font-bold text-sm w-full text-gray-600">
+                                                    {detail.qty} {detail.sat}
+
+                                                    <span className="px-2">X</span>
+
+                                                    {Number (detail.harga).toLocaleString()} 
+
+                                                    <span className="px-2">=</span>
+
+                                                    <span className="text-blue-600">
+                                                        Rp. {Number (detail.jumlah).toLocaleString()}
+                                                    </span>
+                                                </h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))
+                            }
+                        </div>
+
+                        <div className="w-full bg-blue-200 p-2 sticky bottom-0">
+                            <div className="flex flex-col gap-2">
+                                <div className="flex flex-row">
+                                    <div className=" w-1/3">
+                                        <h4 className=" text-xs font-semibold truncate leading-relaxed text-gray-800">
+                                            DPP = Rp. {Number (selectNota.totdpp).toLocaleString()}
+                                        </h4>
+                                    </div>
+                                    <div className="w-1/3">
+                                        <h4 className=" text-xs font-semibold truncate leading-relaxed text-gray-800">
+                                            PPN = Rp. {Number (selectNota.totppn).toLocaleString()}
+                                        </h4>
+                                    </div>
+                                    <div className="w-1/3">
+                                        <h4 className=" text-xs font-semibold truncate leading-relaxed text-blue-600">
+                                            Total = Rp. {Number (selectNota.total).toLocaleString()}
+                                        </h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="flex items-center h-[3rem] border-gray-200 rounded-b dark:border-gray-600">
+                        {displayView && 
+                            <>
+                                <button data-modal-hide="static-modal" type="button" className="w-full h-full text-sm font-medium text-white focus:outline-none bg-red-600 hover:bg-red-700 hover:text-white focus:z-10 focus:ring-4 focus:ring-gray-100" onClick={() => setDetilNota([])}>Tutup</button>
+                            </>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
     </>
     )
 }

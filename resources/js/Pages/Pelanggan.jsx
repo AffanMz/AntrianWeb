@@ -211,7 +211,7 @@ function Pelanggan({ nama }) {
                                                     <h2 className="font-extrabold text-xs text-[#3090FF]">{(Number (data.PLAFONT ?? 0) - (data.saldo ?? 0 )).toLocaleString()}</h2>
                                                 </div>
                                                 {
-                                                    Number (data.saldo) > 0 ?
+                                                    Number(data.saldo) > 0 ?
                                                     <button type="button" style={{ backgroundColor: '#FF303320' }} className="w-[45%] bg-[#FF303320] cursor-pointer justify-between p-1.5 rounded-sm flex gap-3"
                                                     data-accordion-target={`#accordion-arrow-icon-body-${safeId}`} 
                                                     aria-expanded="false" 
@@ -262,7 +262,7 @@ function Pelanggan({ nama }) {
                                                                 <h3 className="italic text-xs">{new Date(detail.tgl_nota).toLocaleDateString("id-ID")}</h3>
                                                             </div>
                                                             <div className="w-1/2 flex flex-col items-end justify-center ">
-                                                                <h3 className="font-bold text-[#FF3033] text-sm" >Rp. {Number(detail.nilai_nota ?? 0).toLocaleString()}</h3>
+                                                                <h3 className="font-bold text-gray-800 text-sm" >Rp. {Number(detail.nilai_nota ?? 0).toLocaleString()}</h3>
                                                             </div>
                                                             <div className="w-1/2 flex flex-col items-end justify-center ">
                                                                 <h3 className="font-bold text-[#FF3033] text-sm" >Rp. {Number(detail.sisa_nota ?? 0).toLocaleString()}</h3>

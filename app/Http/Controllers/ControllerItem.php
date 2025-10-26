@@ -126,17 +126,6 @@ class ControllerItem extends Controller
 
 
         if (!empty($search)) {
-            $columns = ['ID_CUST', 'NM_CUST'];
-
-            $query->where(function ($q) use ($search, $columns) {
-                foreach ($columns as $col) {
-                    $q->orWhere($col, 'LIKE', "%{$search}%");
-                }
-            });
-        }
-
-
-        if (!empty($search)) {
             $columns = ['no_stock', 'nm_stock'];
 
             $query->where(function ($q) use ($search, $columns) {
