@@ -15,7 +15,7 @@ function Beranda({ title }) {
         console.log("/" + tglAwal + "/" + tglAkhir + "/" + pageParam );
 
         try {
-            
+
             const res = await axios.get("/show-income", {
                 params: { awalTanggal: tglAwal, sampaiTanggal: tglAkhir}
             });
@@ -177,90 +177,93 @@ function Beranda({ title }) {
 
             <div id="accordion-arrow-icon" className="" data-accordion="open">
                 {
-                    orders.map((data) => (
-                        <>
-                            <h2 id={`#accordion-arrow-icon-heading-${data.no_nota}`}>
-                                <button type="button" className="flex items-end justify-between text-start w-full font-medium rtl:text-right text-gray-500 border border-gray-200 hover:bg-gray-100" data-accordion-target={`#accordion-arrow-icon-body-${data.no_nota}`} aria-expanded="false" aria-controls={`accordion-arrow-icon-body-${data.no_nota}`}>
-                                    <div className="flex w-full flex-col gap-2 px-3 py-3">
-                                        <div className="w-full">
-                                            <h3 className="italic font-bold text-sm text-[#3090FF]">
-                                                {data.no_nota} 
-                                                <span className="ms-3">
-                                                    {data.tgl_nota}
-                                                </span>
-                                            </h3>
-                                            <h3 className="font-bold text-base text-gray-900 -mt-1.5">{data.nm_cust} - {data.id_cust}</h3>
-                                        </div>
+                    orders.map(data => {
+                        const safeId = /^[a-zA-Z0-9]+$/.test(data.ID_CUST) ? data.ID_CUST : generateRandomId(6);                            
+                        return (
+                            <>
+                                <h2 id={`accordion-arrow-icon-heading-${safeId}`}>
+                                    <button type="button" className="flex items-end justify-between text-start w-full font-medium rtl:text-right text-gray-500 border border-gray-200 hover:bg-gray-100" data-accordion-target={`#accordion-arrow-icon-body-${safeId}`} aria-expanded="false" aria-controls={`accordion-arrow-icon-body-${safeId}`}>
+                                        <div className="flex w-full flex-col gap-2 px-3 py-3">
+                                            <div className="w-full">
+                                                <h3 className="italic font-bold text-sm text-[#3090FF]">
+                                                    {data.no_nota} 
+                                                    <span className="ms-3">
+                                                        {data.tgl_nota}
+                                                    </span>
+                                                </h3>
+                                                <h3 className="font-bold text-base text-gray-900 -mt-1.5">{data.nm_cust} - {data.id_cust}</h3>
+                                            </div>
 
-                                        <div className="flex flex-row bg-[#1AC94E] p-2 rounded-sm" >
-                                            <div className="w-[10%] flex items-center justify-center">
-                                                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M480-80q-106 0-173-33.5T240-200q0-24 14.5-44.5T295-280l63 59q-9 4-19.5 9T322-200q13 16 60 28t98 12q51 0 98.5-12t60.5-28q-7-8-18-13t-21-9l62-60q28 16 43 36.5t15 45.5q0 53-67 86.5T480-80Zm1-220q99-73 149-146.5T680-594q0-102-65-154t-135-52q-70 0-135 52t-65 154q0 67 49 139.5T481-300Zm-1 100Q339-304 269.5-402T200-594q0-71 25.5-124.5T291-808q40-36 90-54t99-18q49 0 99 18t90 54q40 36 65.5 89.5T760-594q0 94-69.5 192T480-200Zm0-320q33 0 56.5-23.5T560-600q0-33-23.5-56.5T480-680q-33 0-56.5 23.5T400-600q0 33 23.5 56.5T480-520Zm0-80Z"/></svg>
+                                            <div className="flex flex-row bg-[#1AC94E] p-2 rounded-sm" >
+                                                <div className="w-[10%] flex items-center justify-center">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M480-80q-106 0-173-33.5T240-200q0-24 14.5-44.5T295-280l63 59q-9 4-19.5 9T322-200q13 16 60 28t98 12q51 0 98.5-12t60.5-28q-7-8-18-13t-21-9l62-60q28 16 43 36.5t15 45.5q0 53-67 86.5T480-80Zm1-220q99-73 149-146.5T680-594q0-102-65-154t-135-52q-70 0-135 52t-65 154q0 67 49 139.5T481-300Zm-1 100Q339-304 269.5-402T200-594q0-71 25.5-124.5T291-808q40-36 90-54t99-18q49 0 99 18t90 54q40 36 65.5 89.5T760-594q0 94-69.5 192T480-200Zm0-320q33 0 56.5-23.5T560-600q0-33-23.5-56.5T480-680q-33 0-56.5 23.5T400-600q0 33 23.5 56.5T480-520Zm0-80Z"/></svg>
+                                                </div>
+                                                <div className="w-[90%] flex items-center ps-2">
+                                                    <h3 className="font-bold text-xs text-white">{data.alamat}</h3>
+                                                </div>
                                             </div>
-                                            <div className="w-[90%] flex items-center ps-2">
-                                                <h3 className="font-bold text-xs text-white">{data.alamat}</h3>
+                                            <div className="flex flex-row gap-2 bg-blue-100 rounded-sm p-2">
+                                                <div className="w-[35%] text-gray-600">
+                                                    <h3 className="italic font-bold text-xs">DPP :</h3>
+                                                    <h2 className="font-bold text-xs">{data.totdpp.toLocaleString()}</h2>
+                                                </div>
+                                                <div className="w-[35%] text-gray-600">
+                                                    <h3 className="italic font-bold text-xs">PPN :</h3>
+                                                    <h2 className="font-bold text-xs">{data.totppn.toLocaleString()}</h2>
+                                                </div>
+                                                <div className="w-[35%]">
+                                                    <h3 className="italic font-bold text-xs text-[#3090FF]">Total Rp:</h3>
+                                                    <h2 className="font-bold text-xs text-[#3090FF]">{data.total.toLocaleString()}</h2>
+                                                </div>
+                                                <div className="w-[10%] flex justify-center items-center">
+                                                    {/* {
+                                                        data.details.length >= 1 ?
+                                                            <div className="p-1.5 pt-2 rounded-full text-gray-600">
+                                                                <svg data-accordion-icon className="w-3 h-3 rotate-180 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+                                                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5"/>
+                                                                </svg>
+                                                            </div>
+                                                            :
+                                                            null
+                                                    } */}
+                                                </div>
                                             </div>
                                         </div>
-                                        <div className="flex flex-row gap-2 bg-blue-100 rounded-sm p-2">
-                                            <div className="w-[35%] text-gray-600">
-                                                <h3 className="italic font-bold text-xs">DPP :</h3>
-                                                <h2 className="font-bold text-xs">{data.totdpp.toLocaleString()}</h2>
-                                            </div>
-                                            <div className="w-[35%] text-gray-600">
-                                                <h3 className="italic font-bold text-xs">PPN :</h3>
-                                                <h2 className="font-bold text-xs">{data.totppn.toLocaleString()}</h2>
-                                            </div>
-                                            <div className="w-[35%]">
-                                                <h3 className="italic font-bold text-xs text-[#3090FF]">Total Rp:</h3>
-                                                <h2 className="font-bold text-xs text-[#3090FF]">{data.total.toLocaleString()}</h2>
-                                            </div>
-                                            <div className="w-[10%] flex justify-center items-center">
-                                                {/* {
-                                                    data.details.length >= 1 ?
-                                                        <div className="p-1.5 pt-2 rounded-full text-gray-600">
-                                                            <svg data-accordion-icon className="w-3 h-3 rotate-180 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
-                                                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5"/>
-                                                            </svg>
-                                                        </div>
-                                                        :
-                                                        null
-                                                } */}
-                                            </div>
-                                        </div>
-                                    </div>
-                                </button>
-                            </h2>
+                                    </button>
+                                </h2>
 
-                            {/* {
-                                data.details.length >= 1 ? 
-                                    <div id={`accordion-arrow-icon-body-${data.no_nota}`} className="hidden" aria-labelledby={`accordion-arrow-icon-heading-${data.no_nota}`}>
-                                        <div className="p-2 px-3 border flex flex-col gap-2 border-t-0 border-gray-200 dark:border-gray-700">
-                                            {
-                                                data.details.map((detail) => (
-                                                    <div className="flex flex-row  border-s-[#3090FF] border-s-2 px-2 py-1.5 bg-[#3090FF20]" >
-                                                        <div className="w-[80%] flex flex-col items-start ps-1 gap-1">
-                                                            <h3 className="font-bold italic text-sm text-gray-600">{detail.barang.nama_barang}</h3>
-                                                            <div className="w-full flex flex-row">
-                                                                <h3 className="italic text-xs w-2/12">{detail.jumlah.toLocaleString()}</h3>
-                                                                <h3 className="italic text-xs w-2/12">X</h3>
-                                                                <h3 className="italic text-xs w-8/12">{detail.harga.toLocaleString()}</h3>
+                                {/* {
+                                    data.details.length >= 1 ? 
+                                        <div id={`accordion-arrow-icon-body-${data.no_nota}`} className="hidden" aria-labelledby={`accordion-arrow-icon-heading-${data.no_nota}`}>
+                                            <div className="p-2 px-3 border flex flex-col gap-2 border-t-0 border-gray-200 dark:border-gray-700">
+                                                {
+                                                    data.details.map((detail) => (
+                                                        <div className="flex flex-row  border-s-[#3090FF] border-s-2 px-2 py-1.5 bg-[#3090FF20]" >
+                                                            <div className="w-[80%] flex flex-col items-start ps-1 gap-1">
+                                                                <h3 className="font-bold italic text-sm text-gray-600">{detail.barang.nama_barang}</h3>
+                                                                <div className="w-full flex flex-row">
+                                                                    <h3 className="italic text-xs w-2/12">{detail.jumlah.toLocaleString()}</h3>
+                                                                    <h3 className="italic text-xs w-2/12">X</h3>
+                                                                    <h3 className="italic text-xs w-8/12">{detail.harga.toLocaleString()}</h3>
+                                                                </div>
+                                                            </div>
+                                                            <div className="w-1/2 flex flex-col items-end justify-center ">
+                                                                <h3 className="font-bold text-[#3090FF] text-sm" >Rp. {detail.total.toLocaleString()}</h3>
                                                             </div>
                                                         </div>
-                                                        <div className="w-1/2 flex flex-col items-end justify-center ">
-                                                            <h3 className="font-bold text-[#3090FF] text-sm" >Rp. {detail.total.toLocaleString()}</h3>
-                                                        </div>
-                                                    </div>
-                                                ))
-                                            }
+                                                    ))
+                                                }
+                                            </div>
                                         </div>
-                                    </div>
 
-                                    :
+                                        :
 
-                                    null
-                            } */}
+                                        null
+                                } */}
 
-                        </>
-                    ))
+                            </>
+                        )}
+                    )
                 }
 
                 <div className="text-center mt-4 mb-5">
