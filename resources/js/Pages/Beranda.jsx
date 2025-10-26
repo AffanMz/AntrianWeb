@@ -258,7 +258,7 @@ function Beranda({ title }) {
                                                 </div>
                                             </div>
 
-                                            <div className="w-100 h-auto" onClick={() => fetchDetilNota(data.no_nota)}>
+                                            <div className="w-full h-auto" onClick={() => fetchDetilNota(data.no_nota)}>
                                                 <button type="button" data-modal-target="static-modal" data-modal-toggle="static-modal"
                                                 className="flex w-full cursor-pointer hover:bg-purple-300 flex-row items-center justify-center bg-purple-200 rounded-sm p-2 font-bold text-sm">
                                                     Tampil Detil
