@@ -157,18 +157,25 @@ function Barang({ nama }) {
     }, [listData]); // cuma jalan kalau listData berubah
 
 
+    const firstRender = useRef(true);
+
     useEffect(() => {
-            if (typingTimeout) clearTimeout(typingTimeout);
-            setLoadingMengetik(true);
-            const timeout = setTimeout(() => {
-                fetchData(search, 1); // Selalu reset ke page 1 ketika mengetik baru
-                setLoadingMengetik(false);
-            }, 500);
-    
-            setTypingTimeout(timeout);
-    
-            return () => clearTimeout(timeout);
-        }, [search]);
+        if (firstRender.current) {
+            firstRender.current = false;
+            return; 
+        }
+
+        if (typingTimeout) clearTimeout(typingTimeout);
+        setLoadingMengetik(true);
+        const timeout = setTimeout(() => {
+            fetchData(search, selectedKode, selectedStatus, 1); // Selalu reset ke page 1 ketika mengetik baru
+            setLoadingMengetik(false);
+        }, 500);
+
+        setTypingTimeout(timeout);
+
+        return () => clearTimeout(timeout);
+    }, [search]);
 
     
 

@@ -9,7 +9,6 @@ use App\Models\OrderHeader;
 use Illuminate\Http\Request;
 use App\Models\KategoriBarang;
 use App\Models\Sales;
-use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
@@ -208,10 +207,8 @@ class ControllerItem extends Controller
     public function IncomeNota(Request $request)
     {
         $sales = auth("sales")->user();
-        $data = DB::query();
-        $data->select("
+        $data = DB::select("
             SELECT id_sales, nm_sales, no_nota, tgl_nota, trx, id_cust, nm_cust, alamat, kota, totdpp, totppn, total, 
-                NULL AS ListItem
             FROM TF_NotaOmsetSales(:param3, :tglAwal, :tglAkhir)",
             [
                 'param3' => $sales->ID_SALES,
@@ -220,9 +217,7 @@ class ControllerItem extends Controller
             ]
         );
 
-        $nota = $data->paginate(50);
-
-        return response()->json($nota);
+        return response()->json($data);
     }
 
     public function DetilNota(Request $request)
