@@ -208,7 +208,7 @@ function Pelanggan({ nama }) {
                                                 </div>
                                                 <div className="w-[35%] flex flex-col justify-center items-start bg-[#3090FF20] p-1.5 rounded-sm">
                                                     <h3 className="italic font-bold text-[10px] sm:text-sm text-[#3090FF]">Sisa Plafon :</h3>
-                                                    <h2 className="font-extrabold text-xs text-[#3090FF]">{(Number (data.PLAFONT ?? 0) - (data.saldo ?? 0 )).toLocaleString()}</h2>
+                                                    <h2 className="font-extrabold text-xs text-[#3090FF]">{(Number (data.PLAFON ?? 0) - (data.saldo ?? 0 )).toLocaleString()}</h2>
                                                 </div>
                                                 {
                                                     Number(data.saldo) > 0 ?

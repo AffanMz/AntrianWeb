@@ -33,6 +33,8 @@ Route::middleware('auth:sales')->group(function () {
     Route::get('/master-barang', [ControllerItem::class, 'getMasterBarang'])->name('master_Barang.get');
     Route::post('/insertOrder', [ControllerItem::class, 'insertSalesOrder'])->name('insertOrder.post');
 
+    Route::post('/getSales', [ControllerItem::class, 'getSales'])->name('getSales.post');
+
     Route::get('/beranda', function () {
         return Inertia::render('Beranda', ['title' => 'Selamat Datang,']);
     })->name('beranda');
@@ -50,6 +52,6 @@ Route::middleware('auth:sales')->group(function () {
     })->name('barang');
 
     Route::get('/profile', function () {
-        return Inertia::render('Order', ['title' => 'Profile']);
+        return Inertia::render('Profil', ['title' => 'Profile User']);
     })->name('profile');
 });

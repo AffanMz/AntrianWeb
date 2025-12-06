@@ -116,6 +116,14 @@ class ControllerItem extends Controller
         return response()->json($pelanggan);
     }
 
+    public function getSales(Request $request)
+    {
+        $sales = auth("sales")->user(); 
+        $pelanggan = Sales::where("ID_SALES", $sales->id_sales)->first();
+
+        return response()->json($pelanggan);
+    }
+
     public function getMasterBarang(Request $request)
     {
         $search = $request->input('search');
