@@ -36,13 +36,13 @@ export default function LoginPage({ title }) {
             className="border border-gray-300 w-full mb-2 p-2 rounded-lg"
             required
             />
-            <button type="submit" className="w-full bg-blue-500 text-white p-2 rounded">
+            {
+                errors.kode_sales && <div className="text-red-500 text-sm py-2">{errors.kode_sales}</div>
+            }
+            <button type="submit" className="w-full bg-blue-500 text-white p-2 mt-2 rounded">
             Masuk
             </button>
         </form>
-        {
-            errors.kode_sales && <div className="text-red-500 text-sm">{errors.kode_sales}</div>
-        }
     </div>
   );
 }

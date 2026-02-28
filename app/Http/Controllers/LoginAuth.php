@@ -16,9 +16,9 @@ class LoginAuth extends Controller
             'password' => ['required'],
         ]);
 
-        $data = Sales::where('ID_SALES', $request->kode_sales)->first();
+        $data = Sales::where([['ID_SALES', $request->kode_sales], ['pwd', $request->password]])->first();
         
-	if ($data) {
+	    if ($data) {
             
             Auth::guard('sales')->login($data);
             

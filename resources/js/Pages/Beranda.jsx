@@ -12,7 +12,6 @@ const sections = [
 function Beranda({ title }) {
     
     const fetchData = async (pageParam = page) => {
-        console.log("/" + tglAwal + "/" + tglAkhir + "/" + pageParam );
 
         try {
 
@@ -36,7 +35,9 @@ function Beranda({ title }) {
             params: { awalTanggal: tglAwal, sampaiTanggal: tglAkhir}
         });
 
-        setsalesRekap(res.data);
+        setSales(res.data.sales);
+
+        setsalesRekap(res.data.rekap);
 
         } catch (err) {
 
@@ -88,6 +89,7 @@ function Beranda({ title }) {
     const [displayView, setdisplayView] = useState(true);
     const [kategori, setKategori] = useState([]);
     const [salesRekap, setsalesRekap] = useState([]);
+    const [sales, setSales] = useState([]);
     const [detilNota, setDetilNota] = useState([]);
     const [selectNota, setSelectNota] = useState([]);
     const [selected, setSelected] = useState("Semua Kategori");
@@ -152,12 +154,12 @@ function Beranda({ title }) {
     return (
     <>        
         <div className="flex w-full  px-3  gap-2">
-            <h2 className=" text-xl max-w-[60%] truncate font-extrabold text-[#3090FF]">{salesRekap[0]?.nm_sales}</h2>
-            <h2 className=" text-xl font-extrabold text-[#3090FF]"> - {salesRekap[0]?.id_sales}</h2>
+            <h2 className=" text-xl max-w-[60%] truncate font-extrabold text-[#3090FF]">{sales?.NM_SALES}</h2>
+            <h2 className=" text-xl font-extrabold text-[#3090FF]"> - {sales?.ID_SALES}</h2>
         </div>
         <div className="flex w-full flex-row  px-3  gap-2">
             <div className="w-[84%]">
-                <div id="date-range-picker" date-rangepicker className="flex items-center">
+                <div id="date-range-picker" className="flex items-center">
                     <div className="relative w-full">
                         <input id="datepicker-range-start" onChange={(e) => setTglAwal(e.target.value)} value={tglAwal} name="start" type="date" className="bg-blue-50 border-0 border-b-2 border-[#3090FF] text-gray-900 text-xs font-bold rounded-t-lg focus:ring-0 block w-full px-2.5 py-3"/>
                     </div>
@@ -175,12 +177,12 @@ function Beranda({ title }) {
         </div>
 
         <div className="flex w-full flex-col px-3 gap-2">
-            {user.kode_sales == "ADM001" && (
+            {sales?.ID_SALES == "ADM001" && (
                 <div className="w-full">
                     <button id="dropdownSearchSalesButton" data-dropdown-toggle="dropdownSearchSales" data-dropdown-placement="bottom" className="bg-blue-50 border-0 border-b-2 border-[#3090FF] text-gray-900 text-xs font-bold rounded-t-lg focus:ring-0 w-full px-2.5 py-3 inline-flex items-center justify-between" type="button">
                         Pilih Salesman
                         <svg className="w-2.5 h-2.5 ms-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
-                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
+                            <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m1 1 4 4 4-4"/>
                         </svg>
                     </button>
                 </div>
@@ -191,15 +193,15 @@ function Beranda({ title }) {
             <div className="flex w-full flex-row gap-3 border-t-2 border-t-gray-400 px-3 py-4 mt-1 bg-gray-100">
                 <div className="w-1/3">
                     <h3 className="italic font-bold text-sm">Jual :</h3>
-                    <h2 className="font-bold text-xs">Rp. {Number(salesRekap[0]?.jual).toLocaleString()}</h2>
+                    <h2 className="font-bold text-xs">Rp. {Number(salesRekap[0]?.jual ?? 0).toLocaleString()}</h2>
                 </div>
                 <div className="w-1/3">
                     <h3 className="italic font-bold text-sm">Retur :</h3>
-                    <h2 className="font-bold text-xs">Rp. {Number(salesRekap[0]?.retur).toLocaleString()}</h2>
+                    <h2 className="font-bold text-xs">Rp. {Number(salesRekap[0]?.retur ?? 0).toLocaleString()}</h2>
                 </div>
                 <div className="w-1/3">
                     <h3 className="italic font-bold text-sm text-[#3090FF]">Total Rp:</h3>
-                    <h2 className="font-bold text-xs text-[#3090FF]">Rp. {Number(salesRekap[0]?.total).toLocaleString()}</h2>
+                    <h2 className="font-bold text-xs text-[#3090FF]">Rp. {Number(salesRekap[0]?.total ?? 0).toLocaleString()}</h2>
                     </div>
             </div>       
 
@@ -249,7 +251,7 @@ function Beranda({ title }) {
                                                         data.details.length >= 1 ?
                                                             <div className="p-1.5 pt-2 rounded-full text-gray-600">
                                                                 <svg data-accordion-icon className="w-3 h-3 rotate-180 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
-                                                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5"/>
+                                                                    <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5 5 1 1 5"/>
                                                                 </svg>
                                                             </div>
                                                             :
@@ -276,11 +278,11 @@ function Beranda({ title }) {
 
         <div id="dropdownSearchSales" className="z-10 hidden bg-white rounded-lg shadow-sm w-60 dark:bg-gray-700">
             <div className="p-3">
-            <label for="input-group-search" className="sr-only">Search</label>
+            <label htmlFor="input-group-search" className="sr-only">Search</label>
             <div className="relative">
                 <div className="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none">
                 <svg className="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
+                    <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
                 </svg>
                 </div>
                 <input type="text" id="input-group-search" className="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Search user"/>
@@ -290,43 +292,43 @@ function Beranda({ title }) {
             <li>
                 <div className="flex items-center ps-2 rounded-sm hover:bg-gray-100 dark:hover:bg-gray-600">
                 <input id="checkbox-item-11" type="checkbox" value="" className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"/>
-                <label for="checkbox-item-11" className="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded-sm dark:text-gray-300">Bonnie Green</label>
+                <label htmlFor="checkbox-item-11" className="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded-sm dark:text-gray-300">Bonnie Green</label>
                 </div>
             </li>
             <li>
                 <div className="flex items-center ps-2 rounded-sm hover:bg-gray-100 dark:hover:bg-gray-600">
                     <input checked id="checkbox-item-12" type="checkbox" value="" className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"/>
-                    <label for="checkbox-item-12" className="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded-sm dark:text-gray-300">Jese Leos</label>
+                    <label htmlFor="checkbox-item-12" className="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded-sm dark:text-gray-300">Jese Leos</label>
                 </div>
             </li>
             <li>
                 <div className="flex items-center ps-2 rounded-sm hover:bg-gray-100 dark:hover:bg-gray-600">
                 <input id="checkbox-item-13" type="checkbox" value="" className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"/>
-                <label for="checkbox-item-13" className="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded-sm dark:text-gray-300">Michael Gough</label>
+                <label htmlFor="checkbox-item-13" className="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded-sm dark:text-gray-300">Michael Gough</label>
                 </div>
             </li>
             <li>
                 <div className="flex items-center ps-2 rounded-sm hover:bg-gray-100 dark:hover:bg-gray-600">
                 <input id="checkbox-item-14" type="checkbox" value="" className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"/>
-                <label for="checkbox-item-14" className="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded-sm dark:text-gray-300">Robert Wall</label>
+                <label htmlFor="checkbox-item-14" className="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded-sm dark:text-gray-300">Robert Wall</label>
                 </div>
             </li>
             <li>
                 <div className="flex items-center ps-2 rounded-sm hover:bg-gray-100 dark:hover:bg-gray-600">
                 <input id="checkbox-item-15" type="checkbox" value="" className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"/>
-                <label for="checkbox-item-15" className="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded-sm dark:text-gray-300">Joseph Mcfall</label>
+                <label htmlFor="checkbox-item-15" className="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded-sm dark:text-gray-300">Joseph Mcfall</label>
                 </div>
             </li>
             <li>
                 <div className="flex items-center ps-2 rounded-sm hover:bg-gray-100 dark:hover:bg-gray-600">
                 <input id="checkbox-item-16" type="checkbox" value="" className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"/>
-                <label for="checkbox-item-16" className="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded-sm dark:text-gray-300">Leslie Livingston</label>
+                <label htmlFor="checkbox-item-16" className="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded-sm dark:text-gray-300">Leslie Livingston</label>
                 </div>
             </li>
             <li>
                 <div className="flex items-center ps-2 rounded-sm hover:bg-gray-100 dark:hover:bg-gray-600">
                 <input id="checkbox-item-17" type="checkbox" value="" className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"/>
-                <label for="checkbox-item-17" className="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded-sm dark:text-gray-300">Roberta Casas</label>
+                <label htmlFor="checkbox-item-17" className="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded-sm dark:text-gray-300">Roberta Casas</label>
                 </div>
             </li>
             </ul>
@@ -334,7 +336,7 @@ function Beranda({ title }) {
         </div>
         
 
-        <div id="static-modal" data-modal-backdrop="static" tabindex="-1" aria-hidden="true" className="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-[80] justify-center items-center w-full md:inset-0 h-full bg-[#59595995]">
+        <div id="static-modal" data-modal-backdrop="static" tabIndex="-1" aria-hidden="true" className="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-[80] justify-center items-center w-full md:inset-0 h-full bg-[#59595995]">
             <div className="relative p-0 w-full md:w-[30rem] lg:w-[32rem] lg:py-10 md:py-5 h-full max-h-screen">
                 <div className="relative h-full bg-white flex flex-col shadow-sm">
                     { displayView &&
@@ -361,11 +363,11 @@ function Beranda({ title }) {
                                             </h3>
                                             <div className="flex flex-row w-full gap-2">
                                                 <h3 className="font-bold text-sm w-full text-gray-600">
-                                                    {detail.qty} {detail.sat}
+                                                    {Number (detail.qty).toLocaleString()} {detail.sat}
 
                                                     <span className="px-2">X</span>
 
-                                                    {Number (detail.harga).toLocaleString()} 
+                                                    Rp. {Number (detail.harga).toLocaleString()} 
 
                                                     <span className="px-2">=</span>
 
@@ -378,24 +380,34 @@ function Beranda({ title }) {
                                     </div>
                                 ))
                             }
+                            { !(detilNota.length > 0) && 
+                                <div className="text-center mt-4 mb-5">
+                                    <p>🔄 Memuat data...</p>
+                                </div>
+                            }
                         </div>
 
                         <div className="w-full bg-blue-200 p-2 sticky bottom-0">
                             <div className="flex flex-col gap-2">
                                 <div className="flex flex-row">
-                                    <div className=" w-1/3">
+                                    {/* <div className=" w-1/3">
                                         <h4 className=" text-xs font-semibold truncate leading-relaxed text-gray-800">
                                             DPP = Rp. {Number (selectNota.totdpp).toLocaleString()}
                                         </h4>
-                                    </div>
-                                    <div className="w-1/3">
+                                    </div> */}
+                                    {/* <div className="w-1/2">
                                         <h4 className=" text-xs font-semibold truncate leading-relaxed text-gray-800">
-                                            PPN = Rp. {Number (selectNota.totppn).toLocaleString()}
+                                            PPN : Rp. {Number (selectNota.totppn).toLocaleString()}
+                                        </h4>
+                                    </div> */}
+                                    <div className="w-1/2">
+                                        <h4 className=" text-sm font-semibold truncate leading-relaxed text-blue-600">
+                                            Total Nota
                                         </h4>
                                     </div>
-                                    <div className="w-1/3">
-                                        <h4 className=" text-xs font-semibold truncate leading-relaxed text-blue-600">
-                                            Total = Rp. {Number (selectNota.total).toLocaleString()}
+                                    <div className="w-1/2">
+                                        <h4 className=" text-sm font-semibold truncate leading-relaxed text-blue-600">
+                                            Rp. {Number (selectNota?.total ?? 0).toLocaleString()}
                                         </h4>
                                     </div>
                                 </div>

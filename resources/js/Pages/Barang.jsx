@@ -8,7 +8,6 @@ function Barang({ nama }) {
 
     const fetchData = async (value = search, kategoriKey = selectedKode , statusKey = selectedStatus, pageParam = page) => {
         if (loading) return;
-        console.log("/" + value + "/" + kategoriKey + "/" + statusKey + "/" + pageParam );
         try {
             setLoading(true);
 
@@ -349,7 +348,7 @@ function Barang({ nama }) {
                                         </div>
                                         <div className="w-[40%] text-gray-600">
                                             <h3 className="italic font-bold text-xs">Harga :</h3>
-                                            <h2 className="font-bold text-xs">Rp. {(data.hrg_beli).toLocaleString()}</h2>
+                                            <h2 className="font-bold text-xs">Rp. {(data.hrg_JualA).toLocaleString()}</h2>
                                         </div>
                                         <div className="w-[30%] flex flex-col justify-end">
                                             <h3 className="italic font-bold text-xs text-[#3090FF]">Stok</h3>

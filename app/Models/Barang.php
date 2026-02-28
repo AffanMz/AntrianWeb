@@ -14,8 +14,7 @@ class Barang extends Model
     public $incrementing = false;
     protected $keyType = 'string';
 
-    // protected $fillable = ['no_stock','nm_stock','jenis','hrg_beli','sat1', 'isi1'];
-    protected $fillable = ['no_stock','nm_stock','jenis','hrg_beli','sat1', 'saldo', 'isi1'];
+    protected $fillable = ['no_stock','nm_stock','jenis','hrg_JualA','sat1', 'saldo', 'isi1', "aktif"];
 
     public function kategori()
     {
