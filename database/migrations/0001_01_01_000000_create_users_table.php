@@ -11,6 +11,58 @@ return new class extends Migration
      */
     public function up(): void
     {
+        Schema::create('services', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');         // Nama layanan
+            $table->string('code', 5);      // Prefix antrian (A, B, C)
+            $table->boolean('is_active')->default(true);
+            $table->timestamps();
+        });
+
+
+        Schema::create('queues', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('service_id')
+                ->constrained()
+                ->cascadeOnDelete();
+            $table->string('queue_number'); // A001
+            $table->integer('counter_number')->nullable(); // Loket 1,2,3,4
+            $table->enum('status', ['waiting','called','done'])
+                ->default('waiting');
+            $table->timestamp('called_at')->nullable();
+            $table->timestamps();
+        });
+
+
+        // Schema::create('lobbies', function (Blueprint $table) {
+        //     $table->id();
+        //     $table->string('name'); // contoh: Layanan Umum
+        //     $table->string('code')->unique(); // contoh: A
+        //     $table->boolean('is_active')->default(true);
+        //     $table->timestamps();
+        // });
+
+        // Schema::create('counters', function (Blueprint $table) {
+        //     $table->id();
+        //     $table->foreignId('lobby_id')->constrained()->cascadeOnDelete();
+        //     $table->string('name'); // Loket 1
+        //     $table->boolean('is_active')->default(true);
+        //     $table->timestamps();
+        // });
+
+        // Schema::create('queues', function (Blueprint $table) {
+        //     $table->id();
+        //     $table->foreignId('lobby_id')->constrained()->cascadeOnDelete();
+        //     $table->foreignId('counter_id')->nullable()->constrained()->nullOnDelete();
+        //     $table->string('queue_number'); // A001
+        //     $table->enum('status', ['waiting', 'called', 'done'])->default('waiting');
+        //     $table->timestamp('called_at')->nullable();
+        //     $table->timestamps();
+        // });
+
+        // $table->enum('role', ['superadmin', 'admin'])->default('admin');
+        // $table->foreignId('counter_id')->nullable()->constrained()->nullOnDelete();
+
         // Schema::create('users', function (Blueprint $table) {
         //     $table->id();
         //     $table->string('name');

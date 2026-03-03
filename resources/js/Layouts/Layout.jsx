@@ -97,45 +97,7 @@ export default function Layout({children, title}) {
     
     return (
         <>
-            {user != null && (
-                <header className="flex flex-col w-full px-3 pt-3">
-                    <h2 className=" text-xl font-extrabold text-[#333333]">{title}</h2>
-                </header>
-            )}
-
-            <main className="flex flex-col w-full gap-2 pb-[4rem]">
-                {children}
-            </main>
             
-            {user != null && (
-                <div className="fixed bottom-0 left-0 z-50 w-full h-16 bg-white border-t border-gray-200">
-                    <div className="grid h-full max-w-lg grid-cols-5 mx-auto font-medium">
-                        {menu.map((item) => {
-                            const active = url === item.href; // cek apakah link aktif
-                            return (
-                                <Link
-                                    key={item.href}
-                                    href={item.href}
-                                    className={`inline-flex flex-col items-center justify-center px-5 group ${
-                                        active ? 'text-blue-600 bg-gray-200' : 'text-gray-500 hover:text-blue-600 hover:bg-gray-200'
-                                    }`}
-                                >
-                                    {item.icon}
-    
-                                    <span
-                                        className={`text-xs font-bold ${
-                                            active ? 'text-blue-600' : 'text-gray-500 group-hover:text-blue-600'
-                                        }`}
-                                    >
-                                        {item.label}
-                                    </span>
-                                </Link>
-                            );
-                        })}
-                    </div>
-                </div>
-            )}
-
         </>
     )
     

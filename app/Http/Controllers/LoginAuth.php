@@ -16,13 +16,13 @@ class LoginAuth extends Controller
             'password' => ['required'],
         ]);
 
-        $data = Sales::where([['ID_SALES', $request->kode_sales], ['pwd', $request->password]])->first();
+        $data = Sales::where([['kode_sales', $request->kode_sales], ['password', $request->password]])->first();
         
 	    if ($data) {
             
             Auth::guard('sales')->login($data);
             
-            return redirect()->intended('/beranda');
+            return redirect()->intended('/dashboard-page');
         }
         
         return back()->withErrors([

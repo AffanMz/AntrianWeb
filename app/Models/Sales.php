@@ -10,18 +10,41 @@ class Sales extends Authenticatable
 {
     use HasFactory, Notifiable;
 
-    protected $table = 'MASSALES';
-    protected $primaryKey = 'ID_SALES';
+    protected $table = 'sales';
+    protected $primaryKey = 'kode_sales';
     public $incrementing = false;
     protected $keyType = 'string';
 
     protected $fillable = [
-        'pass', 'ID_SALES', 'NM_SALES'
+        'name',
+        'email',
+        'password',
+        'role'
     ];
 
-    protected $hidden = [
-        'pass',
-    ];
+    public function isSuperAdmin()
+    {
+        return $this->role === 'superadmin';
+    }
+
+    public function isAdmin()
+    {
+        return $this->role === 'admin';
+    }
+
+    public function isDisplay()
+    {
+        return $this->role === 'display';
+    }
+
+    public function isCustomer()
+    {
+        return $this->role === 'customer';
+    }
+
+    // protected $hidden = [
+    //     'pass',
+    // ];
 
     // // relasi contoh: sales punya banyak order
     // public function orders()
